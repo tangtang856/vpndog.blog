@@ -374,7 +374,10 @@ function main() {
   const indexNowKey = process.env.INDEXNOW_KEY || "vpndog2026indexnowkey9f3a8c1e";
   writeOut(`${indexNowKey}.txt`, `${indexNowKey}\n`);
 
-  console.log(`Build complete: ${built.length} HTML pages generated (${indexablePages.length} indexable) in dist/`);
+  // 13. Mirror static site output to project root so index.html is directly visible and clickable
+  copyDir(DIST, ROOT);
+
+  console.log(`Build complete: ${built.length} HTML pages generated (${indexablePages.length} indexable) in dist/ and project root.`);
 }
 
 function getStatusLabelSafe(status: string): string {
