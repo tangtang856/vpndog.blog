@@ -7,7 +7,7 @@ import {
 import { ARTICLES, ArticleEntry } from "../data/content.js";
 import { SITE_DOMAIN, SITE_NAME, esc, renderPage, rootPrefix } from "./layout.js";
 
-const TODAY = "2026-12-05";
+const TODAY = "2027-12-05";
 
 function renderAirportCard(a: Airport, depth: number): string {
   const prefix = rootPrefix(depth);
@@ -120,7 +120,7 @@ export function buildHomePage(): string {
   <section class="hero-editorial">
     <div class="container hero-split">
       <div>
-        <span class="hero-kicker">2026 公开资料核验 · 14 家机场收录</span>
+        <span class="hero-kicker">2027 公开资料核验 · 14 家机场收录</span>
         <h1>机场推荐与 VPN 节点实用指南：如何挑选稳定、高性价比的机场服务</h1>
         <p class="hero-lead">
           VPNDOG 采用透明资料核验体系，集中整理 14 家主流机场的起步资费、月度流量、每 GB 单价折算与线路架构，配套 100 篇选购指南与 30 篇全平台教程。绝不虚构未测速的跑分与虚假评价。
@@ -374,7 +374,7 @@ export function buildHomePage(): string {
 
   return renderPage(
     {
-      title: "机场推荐与 VPN 节点选购指南（2026）：性价比机场与梯子对比评测 - VPNDOG",
+      title: "机场推荐与 VPN 节点选购指南（2027）：性价比机场与梯子对比评测 - VPNDOG",
       description:
         "VPNDOG 提供基于公开资料核验的 14 家机场推荐、VPN 节点线路解析、性价比机场每 GB 排行榜、横向对比工具及 30 篇全平台客户端使用教程。",
       canonicalPath: "/",
@@ -793,7 +793,7 @@ export function buildReviewPage(a: Airport): string {
           <span>线路类型：${esc(a.lineType)}</span>
         </div>
 
-        <h1>${esc(a.name)}如何？2026 套餐价格、流量、节点架构与测速核验评测</h1>
+        <h1>${esc(a.name)}如何？2027 套餐价格、流量、节点架构与测速核验评测</h1>
 
         <div class="callout">
           <div class="callout-title">核心评测结论</div>
@@ -938,7 +938,7 @@ export function buildReviewPage(a: Airport): string {
         {
           "@context": "https://schema.org",
           "@type": "Article",
-          headline: `${a.name}如何？2026 套餐价格、流量、节点架构与测速核验评测`,
+          headline: `${a.name}如何？2027 套餐价格、流量、节点架构与测速核验评测`,
           datePublished: TODAY,
           dateModified: a.lastVerified || TODAY,
           publisher: { "@type": "Organization", name: SITE_NAME }

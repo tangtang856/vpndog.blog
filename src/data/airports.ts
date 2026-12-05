@@ -78,7 +78,7 @@ export const AIRPORTS: Airport[] = [
     suitableFor: ["新手小白入门第一站", "高性价比大流量需求用户", "日常高清流媒体与 AI 工具使用者"],
     categories: ["budget", "beginner", "ai", "streaming"],
     sources: ["https://jiediantuijian.shop 公开收录价格与流量资料"],
-    lastVerified: "2026-12-05",
+    lastVerified: "2027-12-05",
     testStatus: "official-data",
     stabilityNote: "IEPL/IPLC 主干线路架构，实际峰值速率尚未在本站实测。"
   },
@@ -121,7 +121,7 @@ export const AIRPORTS: Airport[] = [
     suitableFor: ["学生党与预算均衡用户", "YouTube 4K 日常播放与办公需求"],
     categories: ["budget", "beginner", "streaming"],
     sources: ["https://jiediantuijian.shop 公开收录价格与流量资料"],
-    lastVerified: "2026-12-05",
+    lastVerified: "2027-12-05",
     testStatus: "official-data",
     stabilityNote: "专线节点定位，晚高峰实际抖动数据尚未核实。"
   },
@@ -166,7 +166,7 @@ export const AIRPORTS: Airport[] = [
     suitableFor: ["预算有限的学生党与新手入门", "日常网络浏览与高清视频播放"],
     categories: ["budget", "beginner"],
     sources: ["https://jiediantuijian.shop 公开收录价格与流量资料"],
-    lastVerified: "2026-12-05",
+    lastVerified: "2027-12-05",
     testStatus: "official-data",
     stabilityNote: "专线与中转混合调度，具体晚高峰连通率尚未核实。"
   },
@@ -209,7 +209,7 @@ export const AIRPORTS: Airport[] = [
     suitableFor: ["预算在 20 元以内且追求专线质量的用户", "轻中度日常办公学习"],
     categories: ["budget", "beginner", "stable"],
     sources: ["https://jiediantuijian.shop 公开收录价格与流量资料"],
-    lastVerified: "2026-12-05",
+    lastVerified: "2027-12-05",
     testStatus: "official-data",
     stabilityNote: "IPLC 专线定位，实际表现尚未在本站采样。"
   },
@@ -251,7 +251,7 @@ export const AIRPORTS: Airport[] = [
     suitableFor: ["对稳定性有较高要求的白领与办公人员", "4K 流媒体剧迷"],
     categories: ["premium", "stable", "streaming"],
     sources: ["https://jiediantuijian.shop 公开收录价格与流量资料"],
-    lastVerified: "2026-12-05",
+    lastVerified: "2027-12-05",
     testStatus: "official-data",
     stabilityNote: "IPLC 专线架构，长期稳定率尚未经本站实测。"
   },
@@ -293,7 +293,7 @@ export const AIRPORTS: Airport[] = [
     suitableFor: ["外服联机游戏玩家", "对延迟与晚高峰稳定性极度敏感者"],
     categories: ["premium", "stable"],
     sources: ["https://jiediantuijian.shop 公开收录价格与流量资料"],
-    lastVerified: "2026-12-05",
+    lastVerified: "2027-12-05",
     testStatus: "official-data",
     stabilityNote: "IPLC 纯专线架构，晚高峰延迟尚未经过本站实测。"
   },
@@ -336,7 +336,7 @@ export const AIRPORTS: Airport[] = [
     suitableFor: ["轻度上网、查阅资料与日常交流", "预算有限的学生群体"],
     categories: ["budget", "beginner"],
     sources: ["https://jiediantuijian.shop 公开收录价格与流量资料"],
-    lastVerified: "2026-12-05",
+    lastVerified: "2027-12-05",
     testStatus: "official-data",
     stabilityNote: "公开资料标注为优质线路，具体传输架构尚未核实。"
   },
@@ -378,7 +378,7 @@ export const AIRPORTS: Airport[] = [
     suitableFor: ["跨境电商、多任务跨设备办公", "追求极简轻量连接的用户"],
     categories: ["premium", "stable"],
     sources: ["https://jiediantuijian.shop 公开收录价格与流量资料"],
-    lastVerified: "2026-12-05",
+    lastVerified: "2027-12-05",
     testStatus: "official-data",
     stabilityNote: "全专线架构定位，实际连通率尚未在本站实测。"
   },
@@ -422,7 +422,7 @@ export const AIRPORTS: Airport[] = [
     suitableFor: ["跨境电商与涉外办公团队", "ChatGPT 与 Claude 重度用户", "追求晚高峰稳定的影音用户"],
     categories: ["premium", "stable", "ai", "streaming"],
     sources: ["https://jiediantuijian.shop 公开收录价格与流量资料"],
-    lastVerified: "2026-12-05",
+    lastVerified: "2027-12-05",
     testStatus: "official-data",
     stabilityNote: "IEPL 纯专线架构，公开资料定位主打晚高峰低丢包。"
   },
@@ -465,7 +465,7 @@ export const AIRPORTS: Airport[] = [
     suitableFor: ["学生与预算极低人群", "作为备用网络以防主力断连"],
     categories: ["budget"],
     sources: ["https://jiediantuijian.shop 公开收录价格与流量资料"],
-    lastVerified: "2026-12-05",
+    lastVerified: "2027-12-05",
     testStatus: "official-data",
     stabilityNote: "优化线路定位，建议优先作为低成本备用或轻量使用。"
   },
@@ -507,7 +507,7 @@ export const AIRPORTS: Airport[] = [
     suitableFor: ["大流量下载与多设备分享", "日常重度音视频与社交平台"],
     categories: ["stable", "streaming"],
     sources: ["https://jiediantuijian.shop 公开收录价格与流量资料"],
-    lastVerified: "2026-12-05",
+    lastVerified: "2027-12-05",
     testStatus: "official-data",
     stabilityNote: "优化中转/专线架构，实际峰值速度尚未实测。"
   },
@@ -549,7 +549,7 @@ export const AIRPORTS: Airport[] = [
     suitableFor: ["高码率视频与重度网络使用群体", "追求高品质自研线路与大流量者"],
     categories: ["premium", "beginner", "streaming"],
     sources: ["https://jiediantuijian.shop 公开收录价格与流量资料"],
-    lastVerified: "2026-12-05",
+    lastVerified: "2027-12-05",
     testStatus: "official-data",
     stabilityNote: "自研客户端优化线路，实际速率与跨平台兼容性尚未核实。"
   },
@@ -591,7 +591,7 @@ export const AIRPORTS: Airport[] = [
     suitableFor: ["追求简单省心与流量均衡的用户", "日常办公与影音轻度娱乐"],
     categories: ["beginner"],
     sources: ["https://jiediantuijian.shop 公开收录价格与流量资料"],
-    lastVerified: "2026-12-05",
+    lastVerified: "2027-12-05",
     testStatus: "official-data",
     stabilityNote: "优化节点定位，详细线路底层与实测数据尚未核实。"
   },
@@ -633,7 +633,7 @@ export const AIRPORTS: Airport[] = [
     suitableFor: ["日常网络浏览与音视频流媒体", "中等流量使用需求的上班族与学生"],
     categories: ["budget", "streaming"],
     sources: ["https://jiediantuijian.shop 公开收录价格与流量资料"],
-    lastVerified: "2026-12-05",
+    lastVerified: "2027-12-05",
     testStatus: "official-data",
     stabilityNote: "中转优化线路，具体晚高峰表现尚未在本站实测。"
   }

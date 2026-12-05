@@ -19,7 +19,7 @@ import {
 const ROOT = process.cwd();
 const DIST = path.join(ROOT, "dist");
 const PUBLIC_DIR = path.join(ROOT, "public");
-const TODAY = "2026-12-05";
+const TODAY = "2027-12-05";
 
 interface BuiltPage {
   relFile: string;
@@ -406,7 +406,7 @@ function main() {
   );
 
   // 12. IndexNow key verification file (if INDEXNOW_KEY provided, else default template key)
-  const indexNowKey = process.env.INDEXNOW_KEY || "vpndog2026indexnowkey9f3a8c1e";
+  const indexNowKey = process.env.INDEXNOW_KEY || "vpndog2027indexnowkey9f3a8c1e";
   writeOut(`${indexNowKey}.txt`, `${indexNowKey}\n`);
 
   // 13. Clean stale generated airport/review folders in root, then mirror dist/ to project root

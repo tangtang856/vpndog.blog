@@ -1,6 +1,6 @@
 import type { ArticleEntry } from "./content.js";
 
-const TODAY = "2026-12-05";
+const TODAY = "2027-12-05";
 
 interface GuideSeed {
   slug: string;
