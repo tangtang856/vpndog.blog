@@ -101,7 +101,6 @@ function renderRankingTable(list: Airport[], depth: number, showPerGb = false): 
 export function buildHomePage(): string {
   const depth = 0;
   const prefix = rootPrefix(depth);
-  const topFive = AIRPORTS.slice(0, 5);
 
   const categories = [
     { slug: "budget", title: "低预算性价比", desc: "按每 GB 成本与月付低门槛筛选，适合控制预算与备选。" },
@@ -134,24 +133,72 @@ export function buildHomePage(): string {
         <p class="hero-note">核验提示：当前所有收录品牌均基于公开资料整理（<code>official-data</code>），建议首次下单统一选择月付试用。</p>
       </div>
 
-      <aside class="top-picks-panel" aria-label="前五名快速直达">
-        <h2>
-          <span>榜单前 5 速览</span>
-          <a href="${prefix}ranking/overall/index.html" style="font-size:0.82rem;font-weight:600;">完整 14 家 →</a>
-        </h2>
-        ${topFive
-          .map(
-            (a, idx) => `
-          <div class="pick-row">
-            <span class="pick-rank">${idx + 1}</span>
-            <div class="pick-info">
-              <strong><a href="${prefix}review/${esc(a.slug)}/index.html">${esc(a.name)}</a></strong>
-              <span>${esc(a.lineType)} · ${esc(a.currency || "¥")}${a.startingPrice}/月起 · ${a.plans[0]?.monthlyGb ?? "-"}GB</span>
-            </div>
-            ${a.affiliateUrl ? `<a class="btn btn-primary btn-sm" href="${esc(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow sponsored">官网</a>` : ""}
-          </div>`
-          )
-          .join("")}
+      <aside class="node-map-panel" aria-label="全球机场节点分布地图">
+        <div class="node-map-header">
+          <h2>全球热门机场节点分布</h2>
+          <span>点击国家查看节点特性</span>
+        </div>
+        <svg class="map-svg" viewBox="0 0 600 290" role="img" aria-label="世界节点分布示意图：日本、美国、新加坡、台湾、香港、欧洲">
+          <!-- Stylized World Continents -->
+          <path class="map-land" d="M45,55 L145,42 L185,78 L165,125 L120,145 L95,128 L65,110 Z" />
+          <path class="map-land" d="M135,152 L175,165 L195,210 L170,262 L145,255 L132,200 Z" />
+          <path class="map-land" d="M262,55 L330,48 L345,88 L295,102 L265,90 Z" />
+          <path class="map-land" d="M270,112 L338,112 L355,158 L330,222 L292,215 L268,155 Z" />
+          <path class="map-land" d="M342,45 L515,42 L538,88 L495,148 L435,158 L385,145 L348,108 Z" />
+          <path class="map-land" d="M475,192 L542,190 L552,235 L505,248 L472,225 Z" />
+
+          <!-- Backbone Route Arcs -->
+          <path class="map-arc" d="M460,132 Q485,112 512,102" />
+          <path class="map-arc" d="M460,132 Q450,152 444,174" />
+          <path class="map-arc" d="M512,102 Q340,40 120,106" />
+          <path class="map-arc" d="M460,132 Q380,82 292,74" />
+
+          <!-- Node Pins -->
+          <g class="node-pin active" data-node="jp">
+            <circle class="ring" cx="512" cy="102" r="10" />
+            <circle class="dot" cx="512" cy="102" r="4.5" />
+            <text x="521" y="105">日本</text>
+          </g>
+          <g class="node-pin" data-node="us">
+            <circle class="ring" cx="118" cy="106" r="10" />
+            <circle class="dot" cx="118" cy="106" r="4.5" />
+            <text x="82" y="109">美国</text>
+          </g>
+          <g class="node-pin" data-node="sg">
+            <circle class="ring" cx="444" cy="174" r="10" />
+            <circle class="dot" cx="444" cy="174" r="4.5" />
+            <text x="396" y="178">新加坡</text>
+          </g>
+          <g class="node-pin" data-node="tw">
+            <circle class="ring" cx="486" cy="128" r="9" />
+            <circle class="dot" cx="486" cy="128" r="4" />
+            <text x="495" y="131">台湾</text>
+          </g>
+          <g class="node-pin" data-node="hk">
+            <circle class="ring" cx="462" cy="132" r="9" />
+            <circle class="dot" cx="462" cy="132" r="4" />
+            <text x="430" y="135">香港</text>
+          </g>
+          <g class="node-pin" data-node="eu">
+            <circle class="ring" cx="292" cy="74" r="9" />
+            <circle class="dot" cx="292" cy="74" r="4" />
+            <text x="302" y="77">欧洲</text>
+          </g>
+        </svg>
+
+        <div class="node-pills" id="node-pills">
+          <button type="button" class="node-pill active" data-node="jp">日本 JP</button>
+          <button type="button" class="node-pill" data-node="us">美国 US</button>
+          <button type="button" class="node-pill" data-node="sg">新加坡 SG</button>
+          <button type="button" class="node-pill" data-node="tw">台湾 TW</button>
+          <button type="button" class="node-pill" data-node="hk">香港 HK</button>
+          <button type="button" class="node-pill" data-node="eu">欧洲 EU</button>
+        </div>
+
+        <div class="node-detail-bar" id="node-detail-bar">
+          <span><strong>日本节点：</strong>低延迟且兼顾 ChatGPT / Claude 与日区流媒体，综合实用度极高。</span>
+          <a href="${prefix}blog/japan-node-selection-guide/index.html">节点解析 →</a>
+        </div>
       </aside>
     </div>
   </section>

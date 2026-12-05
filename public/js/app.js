@@ -94,6 +94,34 @@
     });
   }
 
+  // 5. Interactive World Node Map on Homepage
+  var nodeBar = document.getElementById("node-detail-bar");
+  var nodePills = document.querySelectorAll(".node-pill[data-node]");
+  var nodePins = document.querySelectorAll(".node-pin[data-node]");
+  if (nodeBar && (nodePills.length || nodePins.length)) {
+    var nodeData = {
+      jp: { text: "<strong>日本节点：</strong>低延迟且兼顾 ChatGPT / Claude 与日区流媒体，综合实用度极高。", href: "blog/japan-node-selection-guide/index.html" },
+      us: { text: "<strong>美国节点：</strong>美西延迟更低，对 OpenAI、Gemini 与美区流媒体兼容性最完整。", href: "blog/usa-node-west-vs-east/index.html" },
+      sg: { text: "<strong>新加坡节点：</strong>适合东南亚办公、AI 工具与流媒体解锁，优选专线直达避开绕美。", href: "blog/singapore-node-routing-explained/index.html" },
+      tw: { text: "<strong>台湾节点：</strong>主要面向台区 Netflix、Disney+ 及繁中流媒体内容访问。", href: "blog/taiwan-node-streaming-guide/index.html" },
+      hk: { text: "<strong>香港节点：</strong>物理距离最近、延迟最低的日常主力，但不支持 ChatGPT/Claude。", href: "blog/hongkong-node-pros-cons/index.html" },
+      eu: { text: "<strong>欧洲节点：</strong>英/德/荷骨干机房，适合欧洲跨境电商与欧区学术/流媒体业务。", href: "blog/europe-uk-de-nl-nodes/index.html" }
+    };
+    var selectNode = function (code) {
+      var info = nodeData[code];
+      if (!info) return;
+      nodePills.forEach(function (el) { el.classList.toggle("active", el.getAttribute("data-node") === code); });
+      nodePins.forEach(function (el) { el.classList.toggle("active", el.getAttribute("data-node") === code); });
+      nodeBar.innerHTML = "<span>" + info.text + '</span><a href="' + getPrefix() + info.href + '">节点解析 →</a>';
+    };
+    nodePills.forEach(function (el) {
+      el.addEventListener("click", function () { selectNode(el.getAttribute("data-node")); });
+    });
+    nodePins.forEach(function (el) {
+      el.addEventListener("click", function () { selectNode(el.getAttribute("data-node")); });
+    });
+  }
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")
