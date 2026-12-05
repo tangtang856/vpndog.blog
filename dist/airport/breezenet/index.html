@@ -88,9 +88,11 @@
     </tr></tbody>
         </table>
       </div>
-      <p>按公开月付档位折算，最优每 GB 单价为 <strong>约¥0.04/GB</strong>（计费倍率默认按 1.0x 参考，下单请以官网实时页面为准）。</p>
+      <p>按公开月付档位折算，最优每 GB 单价为 <strong>约¥0.04/GB</strong>（计费倍率默认按 1.0x 参考，下单请以官网实时页面为准）。以入门档位 <strong>200GB/月</strong> 估算：若仅用于网页检索与 AI 对话（约 1–2GB/天），可轻松覆盖整月；若每天观看 1080p 视频 2 小时（约 3GB/天，月约 90GB），该入门流量配额仍能满足日常使用。</p>
 
-      <h2>二、节点地区、协议与设备限制</h2>
+      <h2>二、线路架构、节点地区与客户端兼容</h2>
+      <p>微风网络 Breezenet 公开资料定位为 <strong>IEPL/IPLC 专线</strong>。与普通公网直连或单层公网中转相比，IPLC/IEPL 跨境内网专线在境内入口机房汇聚后经由运营商专用跨境通道直达境外落地端，不经过拥堵的民用国际公网出口，因此在晚间 20:00–23:00 高峰期理论上具备更低的丢包率与抖动，尤其适合电信、移动等对公网出口敏感的宽带用户。</p>
+      <p>该品牌支持现代 <strong>VLESS</strong> 协议，具备更轻量的握手开销与良好的抗特征检测能力。需要特别提醒：<strong>已停止维护的老旧原版 Clash for Windows / ClashX 内核无法解析 VLESS 节点</strong>，请务必使用 <a href="../../guides/windows/index.html">Clash Verge Rev（Mihomo 内核）</a>、<a href="../../guides/v2rayn-windows-guide/index.html">v2rayN</a>、<a href="../../guides/ios/index.html">Shadowrocket</a> 或 <a href="../../guides/sing-box-windows-guide/index.html">sing-box</a> 客户端。</p>
       <div class="grid grid-2">
         <div class="card">
           <h3>节点与协议支持</h3>
@@ -114,6 +116,46 @@
       <div class="callout callout-warn">
         <div class="callout-title">测速与实测透明度声明</div>
         <p style="margin-bottom:0;"><strong>当前状态：公开资料整理（未实测）。</strong>IEPL/IPLC 主干线路架构，实际峰值速率尚未在本站实测。 本站暂未公布针对 微风网络 Breezenet 的可控环境连续晚高峰（20:00–23:00）测速跑分与丢包率采样，绝不虚构带宽数值。建议优先选择月付档位，结合本地电信/联通/移动宽带实际测试 YouTube 4K 起播与网页响应后再决定长期续费。</p>
+      </div>
+
+      <h2>四、同价位热门竞品参数对照</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>品牌</th><th>线路架构</th><th>起步价格</th><th>入门流量</th><th>每 GB 成本</th><th>直达</th></tr></thead>
+          <tbody>
+      <tr>
+        <td><strong><a href="../../airport/breezenet/index.html">微风网络 Breezenet</a></strong> <span class="tag tag-blue">当前</span></td>
+        <td>IEPL/IPLC 专线</td>
+        <td>¥8/月起</td>
+        <td>200GB/月</td>
+        <td>¥0.04/GB</td>
+        <td><a href="https://edp01.breezenetaff.com/#/?code=h4GlIXwC" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 →</a></td>
+      </tr>
+      <tr>
+        <td><strong><a href="../../airport/firefly/index.html">萤火虫（Firefly）</a></strong></td>
+        <td>优质线路</td>
+        <td>¥8/月起</td>
+        <td>60GB/月</td>
+        <td>¥0.13/GB</td>
+        <td><a href="https://vip02.fireflyaff.com/#/?code=uTKLkAyC" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 →</a></td>
+      </tr>
+      <tr>
+        <td><strong><a href="../../airport/flycat/index.html">飞猫云</a></strong></td>
+        <td>IEPL/IPLC / 优质中转线路</td>
+        <td>¥7/月起</td>
+        <td>150GB/月</td>
+        <td>¥0.05/GB</td>
+        <td><a href="https://flycat1.flycatvipaff.cc/#/?code=MlwqPqcx" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 →</a></td>
+      </tr>
+      <tr>
+        <td><strong><a href="../../airport/flyv/index.html">飞V</a></strong></td>
+        <td>优化线路</td>
+        <td>¥4.9/月起</td>
+        <td>100GB/月</td>
+        <td>¥0.05/GB</td>
+        <td><a href="https://varnexa.flyvaff.com/#/?code=Ks7qO8qe" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 →</a></td>
+      </tr></tbody>
+        </table>
       </div>
 
       <div style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:0.75rem;">

@@ -566,17 +566,50 @@ export function buildRankingPage(type: "overall" | "value" | "budget" | "stable"
   );
 }
 
+function getCompetitors(a: Airport): Airport[] {
+  return AIRPORTS.filter((x) => x.id !== a.id)
+    .sort((x, y) => {
+      const dx = Math.abs((x.startingPrice ?? 20) - (a.startingPrice ?? 20));
+      const dy = Math.abs((y.startingPrice ?? 20) - (a.startingPrice ?? 20));
+      return dx - dy;
+    })
+    .slice(0, 3);
+}
+
+function getLineArchitectureAnalysis(a: Airport): string {
+  if (a.lineType.includes("IEPL") || a.lineType.includes("IPLC") || a.lineType.includes("全专线")) {
+    return `${esc(a.name)} 公开资料定位为 <strong>${esc(a.lineType)}</strong>。与普通公网直连或单层公网中转相比，IPLC/IEPL 跨境内网专线在境内入口机房汇聚后经由运营商专用跨境通道直达境外落地端，不经过拥堵的民用国际公网出口，因此在晚间 20:00–23:00 高峰期理论上具备更低的丢包率与抖动，尤其适合电信、移动等对公网出口敏感的宽带用户。`;
+  }
+  if (a.lineType.includes("自研")) {
+    return `${esc(a.name)} 公开资料定位为 <strong>${esc(a.lineType)}</strong>。此类服务通常将线路调度与专属客户端深度整合，降低了普通用户手动寻找客户端和导入订阅的配置门槛；但对于习惯使用 Clash Verge Rev、OpenWrt 软路由或 Shadowrocket 进行精细分流的用户，购买前需核实是否同时下发标准通用订阅。`;
+  }
+  return `${esc(a.name)} 公开资料定位为 <strong>${esc(a.lineType)}</strong>。相比纯公网直连 VPS，经过路由优化或中转调度的节点在三网跨网连通性上通常有所改善，价格门槛也更亲民；但在极端晚高峰或敏感时期，其抗拥堵冗余度一般弱于纯企业级 IEPL/IPLC 专线，建议结合个人实际网络环境先通过月付验证。`;
+}
+
+function getProtocolGuidance(a: Airport, prefix: string): string {
+  const joined = a.protocols.join(" ");
+  if (joined.includes("VLESS")) {
+    return `该品牌支持现代 <strong>VLESS</strong> 协议，具备更轻量的握手开销与良好的抗特征检测能力。需要特别提醒：<strong>已停止维护的老旧原版 Clash for Windows / ClashX 内核无法解析 VLESS 节点</strong>，请务必使用 <a href="${prefix}guides/windows/index.html">Clash Verge Rev（Mihomo 内核）</a>、<a href="${prefix}guides/v2rayn-windows-guide/index.html">v2rayN</a>、<a href="${prefix}guides/ios/index.html">Shadowrocket</a> 或 <a href="${prefix}guides/sing-box-windows-guide/index.html">sing-box</a> 客户端。`;
+  }
+  if (joined.includes("自研")) {
+    return `该品牌主打自研客户端优化线路，桌面端与移动端通常可直接安装官方客户端登录使用；如果你需要在第三方通用工具（如 Shadowrocket、Clash Verge）或路由器中导入，建议下单前先在官网确认是否提供标准订阅转换链接。`;
+  }
+  return `目前该品牌的完整协议明细尚有部分细节未公开核实，但依据主流机场面板规范，通常兼容 <a href="${prefix}guides/windows/index.html">Clash Verge Rev</a>、<a href="${prefix}guides/ios/index.html">Shadowrocket</a>、<a href="${prefix}guides/v2rayng-android-guide/index.html">v2rayNG</a> 等通用客户端一键导入，建议保持客户端内核为最新版本以获得最佳协议兼容性。`;
+}
+
 export function buildAirportProfilePage(a: Airport): string {
   const depth = 2;
   const prefix = rootPrefix(depth);
   const perGb = getBestMonthlyPerGb(a);
   const priceLabel = typeof a.startingPrice === "number" ? `${a.currency || "¥"}${a.startingPrice}/月起` : "尚未核实";
   const trafficLabel = a.plans[0] ? `${a.plans[0].monthlyGb}GB/月` : "尚未核实";
+  const monthlyGb = a.plans[0]?.monthlyGb ?? 100;
   const perGbLabel = perGb !== null ? `约¥${perGb.toFixed(2)}/GB` : "尚未核实";
   const shortName = a.name.split("（")[0].split(" ")[0];
   const idx = AIRPORTS.findIndex((x) => x.id === a.id);
   const prevAirport = AIRPORTS[(idx - 1 + AIRPORTS.length) % AIRPORTS.length];
   const nextAirport = AIRPORTS[(idx + 1) % AIRPORTS.length];
+  const competitors = getCompetitors(a);
 
   const plansRows = a.plans
     .map(
@@ -590,6 +623,21 @@ export function buildAirportProfilePage(a: Airport): string {
       <td>${p.verified ? "已核对公开信息" : "尚未核实"}</td>
     </tr>`
     )
+    .join("");
+
+  const compRows = [a, ...competitors]
+    .map((c) => {
+      const cPerGb = getBestMonthlyPerGb(c);
+      return `
+      <tr>
+        <td><strong><a href="${prefix}airport/${esc(c.slug)}/index.html">${esc(c.name)}</a></strong>${c.id === a.id ? ' <span class="tag tag-blue">当前</span>' : ""}</td>
+        <td>${esc(c.lineType)}</td>
+        <td>¥${c.startingPrice ?? "-"}/月起</td>
+        <td>${c.plans[0]?.monthlyGb ?? "-"}GB/月</td>
+        <td>${cPerGb !== null ? `¥${cPerGb.toFixed(2)}/GB` : "尚未核实"}</td>
+        <td>${c.affiliateUrl ? `<a href="${esc(c.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 →</a>` : "-"}</td>
+      </tr>`;
+    })
     .join("");
 
   const body = `
@@ -619,9 +667,11 @@ export function buildAirportProfilePage(a: Airport): string {
           <tbody>${plansRows}</tbody>
         </table>
       </div>
-      <p>按公开月付档位折算，最优每 GB 单价为 <strong>${esc(perGbLabel)}</strong>（计费倍率默认按 1.0x 参考，下单请以官网实时页面为准）。</p>
+      <p>按公开月付档位折算，最优每 GB 单价为 <strong>${esc(perGbLabel)}</strong>（计费倍率默认按 1.0x 参考，下单请以官网实时页面为准）。以入门档位 <strong>${esc(trafficLabel)}</strong> 估算：若仅用于网页检索与 AI 对话（约 1–2GB/天），可轻松覆盖整月；若每天观看 1080p 视频 2 小时（约 3GB/天，月约 90GB），${monthlyGb >= 100 ? "该入门流量配额仍能满足日常使用" : "建议控制高码率视频时长或考虑更高流量档位"}。</p>
 
-      <h2>二、节点地区、协议与设备限制</h2>
+      <h2>二、线路架构、节点地区与客户端兼容</h2>
+      <p>${getLineArchitectureAnalysis(a)}</p>
+      <p>${getProtocolGuidance(a, prefix)}</p>
       <div class="grid grid-2">
         <div class="card">
           <h3>节点与协议支持</h3>
@@ -645,6 +695,14 @@ export function buildAirportProfilePage(a: Airport): string {
       <div class="callout callout-warn">
         <div class="callout-title">测速与实测透明度声明</div>
         <p style="margin-bottom:0;"><strong>当前状态：${esc(getStatusLabel(a.testStatus))}。</strong>${esc(a.stabilityNote)} 本站暂未公布针对 ${esc(a.name)} 的可控环境连续晚高峰（20:00–23:00）测速跑分与丢包率采样，绝不虚构带宽数值。建议优先选择月付档位，结合本地电信/联通/移动宽带实际测试 YouTube 4K 起播与网页响应后再决定长期续费。</p>
+      </div>
+
+      <h2>四、同价位热门竞品参数对照</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>品牌</th><th>线路架构</th><th>起步价格</th><th>入门流量</th><th>每 GB 成本</th><th>直达</th></tr></thead>
+          <tbody>${compRows}</tbody>
+        </table>
       </div>
 
       <div style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
@@ -690,12 +748,13 @@ export function buildReviewPage(a: Airport): string {
   const perGb = getBestMonthlyPerGb(a);
   const priceLabel = typeof a.startingPrice === "number" ? `${a.currency || "¥"}${a.startingPrice}/月起` : "尚未核实";
   const trafficLabel = a.plans[0] ? `${a.plans[0].monthlyGb}GB/月` : "尚未核实";
+  const monthlyGb = a.plans[0]?.monthlyGb ?? 100;
   const perGbLabel = perGb !== null ? `约¥${perGb.toFixed(2)}/GB` : "尚未核实";
   const shortName = a.name.split("（")[0].split(" ")[0];
   const idx = AIRPORTS.findIndex((x) => x.id === a.id);
   const prevAirport = AIRPORTS[(idx - 1 + AIRPORTS.length) % AIRPORTS.length];
   const nextAirport = AIRPORTS[(idx + 1) % AIRPORTS.length];
-  const others = AIRPORTS.filter((x) => x.id !== a.id).slice(0, 3);
+  const others = getCompetitors(a);
 
   const plansRows = a.plans
     .map(
@@ -708,6 +767,20 @@ export function buildReviewPage(a: Airport): string {
       <td>${p.verified ? "公开资料" : "尚未核实"}</td>
     </tr>`
     )
+    .join("");
+
+  const compRows = [a, ...others]
+    .map((c) => {
+      const cPerGb = getBestMonthlyPerGb(c);
+      return `
+      <tr>
+        <td><strong><a href="${prefix}review/${esc(c.slug)}/index.html">${esc(c.name)}</a></strong>${c.id === a.id ? ' <span class="tag tag-blue">本文</span>' : ""}</td>
+        <td>${esc(c.lineType)}</td>
+        <td>¥${c.startingPrice ?? "-"}/月起</td>
+        <td>${c.plans[0]?.monthlyGb ?? "-"}GB/月</td>
+        <td>${cPerGb !== null ? `¥${cPerGb.toFixed(2)}/GB` : "尚未核实"}</td>
+      </tr>`;
+    })
     .join("");
 
   const body = `
@@ -727,49 +800,68 @@ export function buildReviewPage(a: Airport): string {
           <p style="margin-bottom:0;">${esc(a.description)} <strong>核验说明：</strong>本文综合公开资费、线路定位与客户端生态进行客观拆解，起步价 <strong>${esc(priceLabel)}</strong>（入门 ${esc(trafficLabel)}，折算 <strong>${esc(perGbLabel)}</strong>）；本站尚未发布独立晚高峰测速采样，所有未核实维度均已明确标注。</p>
         </div>
 
-        <h2>一、基础定位与资料分级说明</h2>
+        <h2>一、品牌定位与资料分级说明</h2>
+        <p>${esc(a.name)} 在同类服务中的核心识别标签为 <strong>${esc(a.lineType)}</strong> 与 <strong>${esc(priceLabel)}</strong>。按编辑核验标准，本站将其信息严格区分为四个透明层级：</p>
         <ul>
           <li><strong>官方公开资料：</strong>品牌线路定位（${esc(a.lineType)}）、入门套餐价格（${esc(priceLabel)}）与基础流量配额（${esc(trafficLabel)}）。</li>
-          <li><strong>编辑整理资料：</strong>每 GB 单价折算（${esc(perGbLabel)}）及适用场景匹配。</li>
+          <li><strong>编辑整理资料：</strong>每 GB 单价折算（${esc(perGbLabel)}）、三网适应性推演及适用人群匹配。</li>
           <li><strong>节点测速结果：</strong>尚未完成（本站坚持不把第三方宣传截图或官方标称带宽当作独立实测结果）。</li>
           <li><strong>尚未核实维度：</strong>晚高峰 20:00–23:00 实时峰值速率、丢包率、全年可用率及并发设备数上限。</li>
         </ul>
 
-        <h2>二、套餐价格与流量配额详情</h2>
+        <h2>二、套餐价格、每 GB 成本与流量消耗估算</h2>
         <div class="table-wrap">
           <table>
             <thead><tr><th>套餐</th><th>价格</th><th>流量配额</th><th>倍率</th><th>来源性质</th></tr></thead>
             <tbody>${plansRows}</tbody>
           </table>
         </div>
+        <p><strong>使用强度匹配参考：</strong>入门套餐包含 <strong>${monthlyGb}GB/月</strong>。如果你主要用于 Google 检索、GitHub 代码同步与 ChatGPT/Claude 对话（日均约 1–2GB），月度余量非常充裕；如果你习惯每天观看 1080p 视频 2 小时（约 90GB/月）或偶尔观看 4K 流媒体（约 5–7GB/小时），${monthlyGb >= 120 ? "该档位在 1.0x 倍率下足以覆盖绝大多数中度影音与办公需求" : "建议在 4K 观影场景下留意节点倍率标注，或视实际消耗升级更高流量档位"}。</p>
 
-        <h2>三、节点线路、测速与晚高峰稳定性解析</h2>
-        <p><strong>线路架构：</strong>${esc(a.lineType)}。${esc(a.stabilityNote)}</p>
+        <h2>三、底层线路架构、测速核验与晚高峰表现分析</h2>
+        <p>${getLineArchitectureAnalysis(a)}</p>
         <p><strong>覆盖地区：</strong>${esc(a.regions.join("、"))}。</p>
-        <p><strong>测速与选线建议：</strong>由于不同城市电信、联通、移动宽带的国际出口路由存在差异，导入订阅后建议在晚间 20:00–23:00 高峰期对香港、日本、新加坡或美西节点进行实际连通性测试，观察 YouTube 4K 缓冲速度与网页首屏延迟。</p>
+        <p><strong>自行测速与验线建议：</strong>由于中国内地电信（163/CN2）、联通、移动三网的国际出口路由差异明显，建议购买月付后在晚高峰 <strong>20:00–23:00</strong> 进行 3 项实际验证：（1）在客户端执行真连接延迟测试（URL Test），筛选 2–3 个响应最稳的港/日/新节点；（2）打开 YouTube 4K 视频观察 Stats for nerds 中的 <code>Connection Speed</code> 是否稳定在 30,000 Kbps 以上；（3）连续使用 1 周观察是否出现频繁断流或订阅失联。</p>
 
-        <h2>四、客户端支持与协议兼容</h2>
-        <p><strong>支持协议：</strong>${esc(a.protocols.join(" / "))}。<strong>设备限制：</strong>${esc(a.deviceLimit || "尚未核实")}。主流平台（Clash Verge Rev、Shadowrocket、v2rayNG、sing-box）配置步骤可查阅 <a href="${prefix}guides/index.html">全平台使用教程中心</a>。</p>
+        <h2>四、全平台客户端兼容与协议配置要点</h2>
+        <p><strong>支持协议：</strong>${esc(a.protocols.join(" / "))}。<strong>设备限制：</strong>${esc(a.deviceLimit || "尚未核实")}。</p>
+        <p>${getProtocolGuidance(a, prefix)}</p>
 
-        <h2>五、AI 工具与流媒体解锁支持</h2>
+        <h2>五、AI 工具与流媒体解锁支持分析</h2>
         <ul>
           <li><strong>AI 服务支持：</strong>${esc((a.aiSupport || ["尚未核实"]).join("、"))}</li>
           <li><strong>流媒体支持：</strong>${esc((a.streamingSupport || ["尚未核实"]).join("、"))}</li>
         </ul>
+        <p><strong>分流防踩坑提示：</strong>使用 ChatGPT、Claude 或 Gemini 时，请勿使用香港节点（OpenAI/Anthropic 均未对香港开放），建议在客户端策略组中将 AI 域名固定指向日本、新加坡或美西节点；若出现频繁人机验证，可切换同地区其他落地或开启无痕窗口清除 Cookie 后重试。</p>
 
-        <h2>六、核心优势分析</h2>
+        <h2>六、核心优势深度评估</h2>
         <ul>${a.advantages.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
 
-        <h2>七、局限性与购前注意事项</h2>
+        <h2>七、局限性与购前 5 项核查建议</h2>
         <ul>${a.disadvantages.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-        <p>无论品牌口碑如何，首次下单均建议优先选择<strong>月付</strong>，先在个人宽带与移动网络下验证连通性；同时妥善保管订阅链接，切勿公开分享。</p>
+        <ol>
+          <li><strong>坚持月付试错：</strong>首次下单选择月付，确认本地宽带连通后再考虑季付或续费。</li>
+          <li><strong>核对计费倍率：</strong>导入订阅后先看常用地区节点是否标注 <code>1.0x</code>，避免误用高倍率节点消耗过快。</li>
+          <li><strong>保护订阅隐私：</strong>订阅链接等同于账户密码，切勿转发他人或贴入陌生在线转换站。</li>
+          <li><strong>核对重置日期：</strong>下单前留意面板是按“每月 1 号重置”还是“按购买日每 30 天重置”。</li>
+          <li><strong>保留备用方案：</strong>若日常依赖外网办公，建议额外准备一个低价备用订阅以防单家维护。</li>
+        </ol>
 
         <h2>八、适合人群</h2>
         <ul>${a.suitableFor.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
 
-        <h2>九、常见问题（FAQ）</h2>
+        <h2>九、同价位竞品横向对比</h2>
+        <p>为了帮你更直观评估 ${esc(a.name)} 的定位，下表列出相近预算梯队品牌的公开参数对照：</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>品牌</th><th>线路架构</th><th>起步价格</th><th>入门流量</th><th>每 GB 成本</th></tr></thead>
+            <tbody>${compRows}</tbody>
+          </table>
+        </div>
+
+        <h2>十、常见问题（FAQ）</h2>
         <div class="faq-list">
-          <details class="faq-item">
+          <details class="faq-item" open>
             <summary>${esc(a.name)} 的测速数据为什么标为“尚未实测”？</summary>
             <p>本站遵循严格的内容核验政策：未经本站可控环境连续采样的速度与丢包数据一律不予虚构，确保读者看到的每一项参数都真实可溯源。</p>
           </details>
@@ -777,9 +869,13 @@ export function buildReviewPage(a: Airport): string {
             <summary>${esc(a.name)} 适合首次直接购买长周期年付吗？</summary>
             <p>不建议首次直接购买长周期年付。建议先用小额月付体验 2–4 周，确认晚高峰稳定性与解锁情况符合预期后再决定续费周期。</p>
           </details>
+          <details class="faq-item">
+            <summary>导入订阅后连不上节点怎么快速排查？</summary>
+            <p>先检查电脑或手机系统时间是否与北京时间同步（误差超过 60 秒会导致 TLS 协议握手失败），再尝试更新订阅并关闭冲突的其他代理软件。详细步骤见 <a href="${prefix}guides/troubleshooting/index.html">故障排查指南</a>。</p>
+          </details>
         </div>
 
-        <h2>十、同类机场横向比较与数据来源</h2>
+        <h2>十一、数据来源与横向对比入口</h2>
         <p>你可以将 ${esc(a.name)} 与 ${others.map((o) => `<a href="${prefix}review/${esc(o.slug)}/index.html">${esc(o.name)}</a>`).join("、")} 一并加入 <a href="${prefix}compare/index.html">机场横向对比工具</a> 进行多维度对照。</p>
         <p><strong>数据来源：</strong>${esc(a.sources.join("；"))} · <strong>最后核验日期：</strong>${esc(a.lastVerified || TODAY)}</p>
 
@@ -797,6 +893,15 @@ export function buildReviewPage(a: Airport): string {
 
       <aside class="sidebar">
         <div class="sidebar-box">
+          <h3>核心参数速览</h3>
+          <ul class="sidebar-list">
+            <li><strong>起步价格：</strong>${esc(priceLabel)}</li>
+            <li><strong>入门流量：</strong>${esc(trafficLabel)}</li>
+            <li><strong>每 GB 成本：</strong>${esc(perGbLabel)}</li>
+            <li><strong>线路架构：</strong>${esc(a.lineType)}</li>
+          </ul>
+        </div>
+        <div class="sidebar-box">
           <h3>快速操作</h3>
           <ul class="sidebar-list">
             ${a.affiliateUrl ? `<li><a href="${esc(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow sponsored"><strong>前往 ${esc(a.name)} 官网 →</strong></a></li>` : ""}
@@ -806,7 +911,7 @@ export function buildReviewPage(a: Airport): string {
           </ul>
         </div>
         <div class="sidebar-box">
-          <h3>其他品牌评测</h3>
+          <h3>同价位品牌评测</h3>
           <ul class="sidebar-list">
             ${others.map((o) => `<li><a href="${prefix}review/${esc(o.slug)}/index.html">${esc(o.name)}</a></li>`).join("")}
           </ul>
