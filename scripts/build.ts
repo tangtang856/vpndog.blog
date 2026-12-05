@@ -374,7 +374,13 @@ function main() {
   const indexNowKey = process.env.INDEXNOW_KEY || "vpndog2026indexnowkey9f3a8c1e";
   writeOut(`${indexNowKey}.txt`, `${indexNowKey}\n`);
 
-  // 13. Mirror static site output to project root so index.html is directly visible and clickable
+  // 13. Clean stale generated airport/review folders in root, then mirror dist/ to project root
+  for (const staleDir of ["airport", "review"]) {
+    const target = path.join(ROOT, staleDir);
+    if (fs.existsSync(target)) {
+      fs.rmSync(target, { recursive: true, force: true });
+    }
+  }
   copyDir(DIST, ROOT);
 
   console.log(`Build complete: ${built.length} HTML pages generated (${indexablePages.length} indexable) in dist/ and project root.`);

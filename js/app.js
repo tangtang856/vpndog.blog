@@ -184,11 +184,12 @@
           get: function (a) { return a.disadvantages && a.disadvantages.length ? a.disadvantages.join("；") : "尚未核实"; }
         },
         {
-          label: "详细档案与评测",
+          label: "详细档案与官网",
           get: function (a) {
             return (
               '<a href="' + prefix + 'airport/' + escapeHtml(a.slug) + '/index.html">资料页</a> · ' +
-              '<a href="' + prefix + 'review/' + escapeHtml(a.slug) + '/index.html">独立评测</a>'
+              '<a href="' + prefix + 'review/' + escapeHtml(a.slug) + '/index.html">独立评测</a>' +
+              (a.affiliateUrl ? ' · <a href="' + escapeHtml(a.affiliateUrl) + '" target="_blank" rel="noopener noreferrer nofollow sponsored">前往官网</a>' : "")
             );
           }
         }

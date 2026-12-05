@@ -37,8 +37,9 @@ function renderAirportCard(a: Airport, depth: number): string {
     <p><strong>优点：</strong>${esc(a.advantages[0] || "尚未核实")}</p>
     <p><strong>注意：</strong>${esc(a.disadvantages[0] || "尚未核实")}</p>
     <div class="card-footer">
-      <a class="btn btn-primary btn-sm" href="${prefix}review/${esc(a.slug)}/index.html">查看独立评测</a>
-      <a class="btn btn-secondary btn-sm" href="${prefix}airport/${esc(a.slug)}/index.html">完整资料</a>
+      <a class="btn btn-primary btn-sm" href="${prefix}review/${esc(a.slug)}/index.html">独立评测</a>
+      <a class="btn btn-secondary btn-sm" href="${prefix}airport/${esc(a.slug)}/index.html">参数档案</a>
+      ${a.affiliateUrl ? `<a class="btn btn-secondary btn-sm" href="${esc(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow sponsored">前往官网</a>` : ""}
     </div>
   </article>`;
 }
@@ -69,6 +70,7 @@ function renderRankingTable(list: Airport[], depth: number, showPerGb = false): 
         <td>
           <a href="${prefix}review/${esc(a.slug)}/index.html">评测</a> ·
           <a href="${prefix}airport/${esc(a.slug)}/index.html">资料</a>
+          ${a.affiliateUrl ? ` · <a href="${esc(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow sponsored">官网</a>` : ""}
         </td>
       </tr>`;
     })
@@ -476,28 +478,28 @@ export function buildRankingPage(type: "overall" | "value" | "budget" | "stable"
       seoTitle: "性价比机场排行榜：按每 GB 真实成本与倍率折算排序 - VPNDOG",
       desc: "自动按月付套餐价格 ÷ 实际可用流量（已折算倍率）计算每 GB 单价，明确区分月付、年付与一次性流量包。",
       h1: "性价比机场排行榜：每 GB 单价与流量倍率透明折算",
-      quick: "月付每 GB 成本最低的专线级参考为 CyberGuard（¥32/350GB ≈ ¥0.09/GB），中等预算入门可选 FlyingBird（¥15/100GB = ¥0.15/GB）；公有云直连参考（飞鸟云）单价更低但稳定性弱于专线。",
-      rule: "计算规则：每 GB 单价 = 月付套餐价格 ÷（月度可用流量 ÷ 倍率）。年付套餐、一次性不限时流量包及“未核实套餐”均不直接混入月付每 GB 自动排序。",
+      quick: "月付每 GB 成本最低的专线级参考为微风网络 Breezenet（¥8/200GB ≈ ¥0.04/GB）与飞猫云（折算约 ¥7/150GB ≈ ¥0.047/GB），低预算备用可选飞V（¥4.9/100GB ≈ ¥0.049/GB）。",
+      rule: "计算规则：每 GB 单价 = 月付套餐价格 ÷（月度可用流量 ÷ 倍率）。年付折算、一次性不限时流量包及“未核实套餐”均在备注中明确区分。",
       list: [...AIRPORTS].sort((a, b) => (getBestMonthlyPerGb(a) ?? 999) - (getBestMonthlyPerGb(b) ?? 999))
     },
     budget: {
       title: "低预算排行榜",
       seoTitle: "低预算机场排行榜：入门月付套餐价格与流量上限对比 - VPNDOG",
-      desc: "按月付最低起步价由低到高排列，帮助预算有限或需要备用梯子的用户快速对比入门门槛。",
+      desc: "按入门套餐起步价由低到高排列，帮助预算有限或需要备用梯子的用户快速对比入门门槛。",
       h1: "低预算机场排行榜：入门套餐与流量配额核验对比",
-      quick: "¥10–¥20/月区间即可买到 100GB–200GB 的月付入门套餐。若作主力建议选 ¥15 起步的专线入门档，若仅作备用可关注 ¥10/月直连方案。",
-      rule: "排序依据：仅依据已核验公开资料中的“月付最低起步价”由低到高排列，年付折合月均不作为月付门槛排名。",
+      quick: "¥4.9–¥20/月区间即可买到 60GB–200GB 的入门套餐。极低门槛可选飞V（¥4.9/月）、飞猫云（折算约 ¥7/月起）或微风网络 Breezenet（¥8/月起）。",
+      rule: "排序依据：依据公开资料中的“入门起步价”由低到高排列，含年付折算口径的条目已在备注中说明。",
       list: [...AIRPORTS].sort((a, b) => (a.startingPrice ?? 999) - (b.startingPrice ?? 999))
     },
     stable: {
       title: "稳定性排行榜",
       seoTitle: "稳定性机场排行榜：线路架构、多入口冗余与核验状态 - VPNDOG",
-      desc: "围绕 IPLC/IEPL 专线冗余、运营商运营年限与客户端协议稳定性维度整理机场稳定性参考。",
+      desc: "围绕 IPLC/IEPL 纯专线架构与客户端协议稳定性维度整理机场稳定性参考。",
       h1: "稳定性机场排行榜：基于线路冗余与公开核验维度的对比",
-      quick: "从网络架构原理看，多入口 IEPL/IPLC 内网专线（如青云梯、CyberGuard、FlyingBird、肥猫云）在晚高峰的抗拥堵能力显著高于公网直连。但具体实时可用率仍标注为“尚未实测”。",
-      rule: "排序依据：依据公开线路架构（多入口 IEPL/IPLC > 单线中转 > 公网直连）及运营记录整理，严禁将官方 SLA 宣传直接等同于本站实测结果。",
+      quick: "从网络架构原理看，采用 IEPL/IPLC 纯专线架构（如隐形人、闪跃 FlashLeap、灵猫、微风网络、跨界、无忧等）在晚高峰的抗拥堵能力通常优于普通优化线路。但具体实时可用率仍标注为“尚未实测”。",
+      rule: "排序依据：依据公开线路架构（IEPL/IPLC 纯专线 > 全专线/混合专线 > 优化中转 > 普通优化线路）整理，严禁将官方宣传直接等同于本站实测结果。",
       list: [...AIRPORTS].sort((a, b) => {
-        const score = (x: Airport) => (x.lineType.includes("专线") ? (x.categories.includes("stable") ? 1 : 2) : 3);
+        const score = (x: Airport) => (x.lineType.includes("专线") || x.lineType.includes("IPLC") ? (x.categories.includes("stable") ? 1 : 2) : 3);
         return score(a) - score(b);
       })
     }
@@ -620,7 +622,8 @@ export function buildAirportProfilePage(a: Airport): string {
       </div>
 
       <div style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
-        <a class="btn btn-primary" href="${prefix}review/${esc(a.slug)}/index.html">阅读完整 17 项独立评测</a>
+        ${a.affiliateUrl ? `<a class="btn btn-primary" href="${esc(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow sponsored">前往 ${esc(a.name)} 官网</a>` : ""}
+        <a class="btn btn-secondary" href="${prefix}review/${esc(a.slug)}/index.html">阅读完整独立评测</a>
         <a class="btn btn-secondary" href="${prefix}compare/index.html">加入横向对比工具</a>
       </div>
     </div>
@@ -741,6 +744,7 @@ export function buildReviewPage(a: Airport): string {
         <div class="sidebar-box">
           <h3>快速操作</h3>
           <ul class="sidebar-list">
+            ${a.affiliateUrl ? `<li><a href="${esc(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow sponsored"><strong>前往 ${esc(a.name)} 官网 →</strong></a></li>` : ""}
             <li><a href="${prefix}airport/${esc(a.slug)}/index.html">查看精简参数档案</a></li>
             <li><a href="${prefix}compare/index.html">前往横向对比工具</a></li>
             <li><a href="${prefix}ranking/value/index.html">查看性价比每 GB 排行</a></li>

@@ -41,7 +41,7 @@ export function renderPage(meta: PageMeta, bodyHtml: string): string {
     { id: "home", label: "首页", href: "index.html" },
     { id: "recommend", label: "机场推荐", href: "recommend/budget/index.html" },
     { id: "ranking", label: "机场排行", href: "ranking/overall/index.html" },
-    { id: "review", label: "机场评测", href: "review/qingyunti/index.html" },
+    { id: "review", label: "机场评测", href: "review/invisible/index.html" },
     { id: "compare", label: "机场对比", href: "compare/index.html" },
     { id: "guides", label: "使用教程", href: "guides/windows/index.html" },
     { id: "blog", label: "博客文章", href: "blog/what-is-airport-node-and-multiplier/index.html" }
