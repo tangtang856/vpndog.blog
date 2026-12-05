@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Windows 端 sing-box 图形客户端与 JSON 配置入门 - VPNDOG</title>
   <meta name="description" content="sing-box 具有单核跨平台、内存占用低及全面支持 Hysteria2/VLESS-Reality 的特点，配合 GUI 前端或机场转换后的配置即可在 Windows 运行。 查看完整图文步骤、客户端配置要点与常见问题排查。">
-  
+  <meta name="keywords" content="sing-box教程,Windows代理,TUN模式">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://vpndog.blog/guides/sing-box-windows-guide/">
   <meta property="og:site_name" content="VPNDOG">
@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="sing-box 具有单核跨平台、内存占用低及全面支持 Hysteria2/VLESS-Reality 的特点，配合 GUI 前端或机场转换后的配置即可在 Windows 运行。 查看完整图文步骤、客户端配置要点与常见问题排查。">
   <link rel="stylesheet" href="../../css/style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Windows 端 sing-box 图形客户端与 JSON 配置入门","description":"sing-box 具有单核跨平台、内存占用低及全面支持 Hysteria2/VLESS-Reality 的特点，配合 GUI 前端或机场转换后的配置即可在 Windows 运行。 查看完整图文步骤、客户端配置要点与常见问题排查。","datePublished":"2026-12-05","dateModified":"2026-12-05","publisher":{"@type":"Organization","name":"VPNDOG"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://vpndog.blog/"},{"@type":"ListItem","position":2,"name":"使用教程","item":"https://vpndog.blog/guides/sing-box-windows-guide/"},{"@type":"ListItem","position":3,"name":"Windows 端 sing-box 图形客户端与 JSON 配置入门","item":"https://vpndog.blog/guides/sing-box-windows-guide/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://vpndog.blog/"},{"@type":"ListItem","position":2,"name":"使用教程","item":"https://vpndog.blog/guides/"},{"@type":"ListItem","position":3,"name":"Windows 端 sing-box 图形客户端与 JSON 配置入门","item":"https://vpndog.blog/guides/sing-box-windows-guide/"}]}</script>
 </head>
 <body>
   <header class="site-header">
@@ -51,7 +51,7 @@
     </div>
   </header>
 
-  <div class="container"><nav class="breadcrumb" aria-label="面包屑导航"><a href="../../index.html">首页</a> <span aria-hidden="true">/</span> <a href="../../guides/sing-box-windows-guide/index.html">使用教程</a> <span aria-hidden="true">/</span> <span>Windows 端 sing-box 图形客户端与 JSON 配置入门</span></nav></div>
+  <div class="container"><nav class="breadcrumb" aria-label="面包屑导航"><a href="../../index.html">首页</a> <span aria-hidden="true">/</span> <a href="../../guides/index.html">使用教程</a> <span aria-hidden="true">/</span> <span>Windows 端 sing-box 图形客户端与 JSON 配置入门</span></nav></div>
 
   <main>
     
@@ -62,6 +62,7 @@
           <span>分类：<strong>Windows 教程</strong></span>
           <span>发布日期：2026-12-05</span>
           <span>更新日期：2026-12-05</span>
+          <span>进度：第 8 / 30 篇</span>
         </div>
         <h1>Windows 端 sing-box 图形客户端与 JSON 配置入门</h1>
         <div class="callout">
@@ -72,11 +73,23 @@
         <h2 id="sec-1">一、获取 sing-box 配置文件</h2><p>部分机场已直接提供 sing-box 格式订阅；若仅提供通用订阅，可使用本地或可信前端将节点转换为 sing-box JSON 配置。</p><h2 id="sec-2">二、启用 TUN 虚拟网卡模式</h2><p>sing-box 的 TUN 模式可以接管浏览器之外的命令行、终端与桌面软件流量，建议以管理员权限运行客户端。</p><p>若尚未选定服务商，可前往 <a href="../../ranking/overall/index.html">机场综合排行榜</a> 或 <a href="../../compare/index.html">横向对比工具</a> 查看 14 家收录品牌参数。</p>
 
         <div class="callout callout-warn" style="margin-top:2rem;">
-          <div class="callout-title">相关延伸阅读</div>
+          <div class="callout-title">站内相关专题与延展阅读</div>
           <ul style="margin-bottom:0;">
             <li><a href="../../guides/index.html">全部使用教程索引</a></li><li><a href="../../ranking/overall/index.html">机场综合排行榜</a></li><li><a href="../../compare/index.html">机场横向对比工具</a></li>
+            <li><a href="../../guides/windows/index.html">Windows 机场与 VPN 使用教程：Clash Verge Rev 订阅导入步骤</a></li><li><a href="../../guides/clash-nyanpasu-windows/index.html">Windows 端 Clash Nyanpasu 安装与机场订阅导入教程</a></li><li><a href="../../guides/v2rayn-windows-guide/index.html">Windows 端 v2rayN 使用教程：VLESS 与机场订阅配置</a></li><li><a href="../../guides/clashx-meta-macos/index.html">macOS 端 ClashX.Meta 使用教程：轻量化菜单栏代理配置</a></li>
           </ul>
         </div>
+
+        <nav class="pager-nav" aria-label="文章上下篇导航">
+          <a class="pager-card prev" href="../../guides/v2rayn-windows-guide/index.html">
+            <span class="pager-label">← 上一篇</span>
+            <span class="pager-title">Windows 端 v2rayN 使用教程：VLESS 与机场订阅配置</span>
+          </a>
+          <a class="pager-card next" href="../../guides/clashx-meta-macos/index.html">
+            <span class="pager-label">下一篇 →</span>
+            <span class="pager-title">macOS 端 ClashX.Meta 使用教程：轻量化菜单栏代理配置</span>
+          </a>
+        </nav>
       </article>
 
       <aside class="sidebar">
@@ -87,8 +100,10 @@
           </ul>
         </div>
         <div class="sidebar-box">
-          <h3>推荐专题入口</h3>
+          <h3>继续浏览</h3>
           <ul class="sidebar-list">
+            <li><a href="../../guides/clashx-meta-macos/index.html"><strong>下一篇：macOS 端 ClashX.Meta 使用教程：轻量化菜单栏代理配置 →</strong></a></li>
+            <li><a href="../../guides/index.html">返回使用教程目录</a></li>
             <li><a href="../../ranking/overall/index.html">机场综合排行榜</a></li>
             <li><a href="../../ranking/value/index.html">性价比每 GB 排行榜</a></li>
             <li><a href="../../compare/index.html">机场横向对比工具</a></li>

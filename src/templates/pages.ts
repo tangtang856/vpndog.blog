@@ -574,6 +574,9 @@ export function buildAirportProfilePage(a: Airport): string {
   const trafficLabel = a.plans[0] ? `${a.plans[0].monthlyGb}GB/月` : "尚未核实";
   const perGbLabel = perGb !== null ? `约¥${perGb.toFixed(2)}/GB` : "尚未核实";
   const shortName = a.name.split("（")[0].split(" ")[0];
+  const idx = AIRPORTS.findIndex((x) => x.id === a.id);
+  const prevAirport = AIRPORTS[(idx - 1 + AIRPORTS.length) % AIRPORTS.length];
+  const nextAirport = AIRPORTS[(idx + 1) % AIRPORTS.length];
 
   const plansRows = a.plans
     .map(
@@ -649,6 +652,17 @@ export function buildAirportProfilePage(a: Airport): string {
         <a class="btn btn-secondary" href="${prefix}review/${esc(a.slug)}/index.html">阅读完整独立评测</a>
         <a class="btn btn-secondary" href="${prefix}compare/index.html">加入横向对比工具</a>
       </div>
+
+      <nav class="pager-nav" aria-label="机场资料翻页">
+        <a class="pager-card prev" href="${prefix}airport/${esc(prevAirport.slug)}/index.html">
+          <span class="pager-label">← 上一个品牌资料</span>
+          <span class="pager-title">${esc(prevAirport.name)}</span>
+        </a>
+        <a class="pager-card next" href="${prefix}airport/${esc(nextAirport.slug)}/index.html">
+          <span class="pager-label">下一个品牌资料 →</span>
+          <span class="pager-title">${esc(nextAirport.name)}</span>
+        </a>
+      </nav>
     </div>
   </section>`;
 
@@ -678,6 +692,9 @@ export function buildReviewPage(a: Airport): string {
   const trafficLabel = a.plans[0] ? `${a.plans[0].monthlyGb}GB/月` : "尚未核实";
   const perGbLabel = perGb !== null ? `约¥${perGb.toFixed(2)}/GB` : "尚未核实";
   const shortName = a.name.split("（")[0].split(" ")[0];
+  const idx = AIRPORTS.findIndex((x) => x.id === a.id);
+  const prevAirport = AIRPORTS[(idx - 1 + AIRPORTS.length) % AIRPORTS.length];
+  const nextAirport = AIRPORTS[(idx + 1) % AIRPORTS.length];
   const others = AIRPORTS.filter((x) => x.id !== a.id).slice(0, 3);
 
   const plansRows = a.plans
@@ -765,6 +782,17 @@ export function buildReviewPage(a: Airport): string {
         <h2>十、同类机场横向比较与数据来源</h2>
         <p>你可以将 ${esc(a.name)} 与 ${others.map((o) => `<a href="${prefix}review/${esc(o.slug)}/index.html">${esc(o.name)}</a>`).join("、")} 一并加入 <a href="${prefix}compare/index.html">机场横向对比工具</a> 进行多维度对照。</p>
         <p><strong>数据来源：</strong>${esc(a.sources.join("；"))} · <strong>最后核验日期：</strong>${esc(a.lastVerified || TODAY)}</p>
+
+        <nav class="pager-nav" aria-label="机场评测翻页">
+          <a class="pager-card prev" href="${prefix}review/${esc(prevAirport.slug)}/index.html">
+            <span class="pager-label">← 上一篇品牌评测</span>
+            <span class="pager-title">${esc(prevAirport.name)}</span>
+          </a>
+          <a class="pager-card next" href="${prefix}review/${esc(nextAirport.slug)}/index.html">
+            <span class="pager-label">下一篇品牌评测 →</span>
+            <span class="pager-title">${esc(nextAirport.name)}</span>
+          </a>
+        </nav>
       </article>
 
       <aside class="sidebar">
@@ -851,6 +879,29 @@ export function buildArticlePage(art: ArticleEntry): string {
   const prefix = rootPrefix(depth);
   const navMap = { blog: "blog", guides: "guides", glossary: "blog" };
   const sectionLabel = { blog: "博客文章", guides: "使用教程", glossary: "知识百科" }[art.section];
+  const hubHref = art.section === "guides" ? "guides/index.html" : art.section === "blog" ? "blog/index.html" : "glossary/iepl-iplc/index.html";
+
+  const sectionItems = ARTICLES.filter((a) => a.section === art.section);
+  const currentIndex = sectionItems.findIndex((a) => a.slug === art.slug);
+  const prevArt = sectionItems[(currentIndex - 1 + sectionItems.length) % sectionItems.length];
+  const nextArt = sectionItems[(currentIndex + 1) % sectionItems.length];
+
+  const sameCatRelated = sectionItems
+    .filter((a) => a.slug !== art.slug && (a.categoryLabel === art.categoryLabel || a.slug === nextArt.slug))
+    .slice(0, 4);
+
+  const autoContextualLinks: Array<{ label: string; href: string }> = [
+    ...art.relatedLinks,
+    ...(art.keywords.includes("AI") || art.keywords.includes("ChatGPT")
+      ? [{ label: "AI 服务专用机场推荐", href: "recommend/ai/index.html" }]
+      : []),
+    ...(art.keywords.includes("流媒体") || art.keywords.includes("Netflix")
+      ? [{ label: "流媒体解锁机场推荐", href: "recommend/streaming/index.html" }]
+      : []),
+    ...(art.keywords.includes("性价比") || art.keywords.includes("低预算")
+      ? [{ label: "低预算性价比机场专题", href: "recommend/budget/index.html" }]
+      : [])
+  ].filter((item, idx, arr) => arr.findIndex((x) => x.href === item.href) === idx).slice(0, 5);
 
   const body = `
   <div class="page-shell">
@@ -860,6 +911,7 @@ export function buildArticlePage(art: ArticleEntry): string {
           <span>分类：<strong>${esc(art.categoryLabel)}</strong></span>
           <span>发布日期：${esc(art.publishedAt)}</span>
           <span>更新日期：${esc(art.updatedAt)}</span>
+          <span>进度：第 ${currentIndex + 1} / ${sectionItems.length} 篇</span>
         </div>
         <h1>${esc(art.h1)}</h1>
         <div class="callout">
@@ -870,11 +922,23 @@ export function buildArticlePage(art: ArticleEntry): string {
         ${art.bodyHtml(prefix)}
 
         <div class="callout callout-warn" style="margin-top:2rem;">
-          <div class="callout-title">相关延伸阅读</div>
+          <div class="callout-title">站内相关专题与延展阅读</div>
           <ul style="margin-bottom:0;">
-            ${art.relatedLinks.map((l) => `<li><a href="${prefix}${l.href}">${esc(l.label)}</a></li>`).join("")}
+            ${autoContextualLinks.map((l) => `<li><a href="${prefix}${l.href}">${esc(l.label)}</a></li>`).join("")}
+            ${sameCatRelated.map((r) => `<li><a href="${prefix}${r.section}/${esc(r.slug)}/index.html">${esc(r.title)}</a></li>`).join("")}
           </ul>
         </div>
+
+        <nav class="pager-nav" aria-label="文章上下篇导航">
+          <a class="pager-card prev" href="${prefix}${prevArt.section}/${esc(prevArt.slug)}/index.html">
+            <span class="pager-label">← 上一篇</span>
+            <span class="pager-title">${esc(prevArt.title)}</span>
+          </a>
+          <a class="pager-card next" href="${prefix}${nextArt.section}/${esc(nextArt.slug)}/index.html">
+            <span class="pager-label">下一篇 →</span>
+            <span class="pager-title">${esc(nextArt.title)}</span>
+          </a>
+        </nav>
       </article>
 
       <aside class="sidebar">
@@ -885,8 +949,10 @@ export function buildArticlePage(art: ArticleEntry): string {
           </ul>
         </div>
         <div class="sidebar-box">
-          <h3>推荐专题入口</h3>
+          <h3>继续浏览</h3>
           <ul class="sidebar-list">
+            <li><a href="${prefix}${nextArt.section}/${esc(nextArt.slug)}/index.html"><strong>下一篇：${esc(nextArt.title)} →</strong></a></li>
+            <li><a href="${prefix}${hubHref}">返回${esc(sectionLabel)}目录</a></li>
             <li><a href="${prefix}ranking/overall/index.html">机场综合排行榜</a></li>
             <li><a href="${prefix}ranking/value/index.html">性价比每 GB 排行榜</a></li>
             <li><a href="${prefix}compare/index.html">机场横向对比工具</a></li>
@@ -900,13 +966,14 @@ export function buildArticlePage(art: ArticleEntry): string {
     {
       title: art.seoTitle,
       description: art.description,
+      keywords: art.keywords,
       canonicalPath: `/${art.section}/${art.slug}/`,
       depth,
       ogType: "article",
       activeNav: navMap[art.section],
       breadcrumbs: [
         { label: "首页", href: "index.html" },
-        { label: sectionLabel, href: `${art.section}/${art.slug}/index.html` },
+        { label: sectionLabel, href: hubHref },
         { label: art.title }
       ],
       schemas: [
