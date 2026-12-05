@@ -39,50 +39,6 @@ export interface Airport {
 
 export const AIRPORTS: Airport[] = [
   {
-    id: "invisible",
-    name: "隐形人",
-    slug: "invisible",
-    description:
-      "主打 IEPL 纯专线网络架构，标配 144GB 月度入门流量，面向跨境电商、AI 工具与晚高峰稳定性要求较高的用户。",
-    lineType: "IEPL 纯专线",
-    affiliateUrl: "https://varnexa.invisibleaff.com/#/?code=5BkMj6bD",
-    startingPrice: 24,
-    currency: "¥",
-    plans: [
-      {
-        id: "inv-entry",
-        name: "入门月付套餐",
-        price: 24,
-        currency: "¥",
-        billingCycle: "monthly",
-        monthlyGb: 144,
-        trafficText: "144GB / 月",
-        multiplier: 1,
-        verified: true
-      }
-    ],
-    protocols: ["尚未核实（支持主流 Clash / Shadowrocket 订阅）"],
-    regions: ["香港", "日本", "新加坡", "美国（具体节点清单以官网为准）"],
-    deviceLimit: "尚未核实",
-    aiSupport: ["ChatGPT", "Claude"],
-    streamingSupport: ["Netflix", "YouTube", "主流流媒体"],
-    advantages: [
-      "IEPL 纯专线架构，晚高峰抗拥堵能力较强",
-      "入门档位即提供 144GB 月度流量（约 ¥0.167/GB）",
-      "支持 ChatGPT 与主流流媒体解锁"
-    ],
-    disadvantages: [
-      "高阶多档位套餐与设备并发数上限尚未核实",
-      "本站尚未完成独立节点测速采样"
-    ],
-    suitableFor: ["跨境电商与涉外办公团队", "ChatGPT 与 Claude 重度用户", "追求晚高峰稳定的影音用户"],
-    categories: ["premium", "stable", "ai", "streaming"],
-    sources: ["https://jiediantuijian.shop 公开收录价格与流量资料"],
-    lastVerified: "2026-12-05",
-    testStatus: "official-data",
-    stabilityNote: "IEPL 纯专线架构，公开资料定位主打晚高峰低丢包。"
-  },
-  {
     id: "breezenet",
     name: "微风网络 Breezenet",
     slug: "breezenet",
@@ -425,6 +381,50 @@ export const AIRPORTS: Airport[] = [
     lastVerified: "2026-12-05",
     testStatus: "official-data",
     stabilityNote: "全专线架构定位，实际连通率尚未在本站实测。"
+  },
+  {
+    id: "invisible",
+    name: "隐形人",
+    slug: "invisible",
+    description:
+      "主打 IEPL 纯专线网络架构，标配 144GB 月度入门流量，面向跨境电商、AI 工具与晚高峰稳定性要求较高的用户。",
+    lineType: "IEPL 纯专线",
+    affiliateUrl: "https://varnexa.invisibleaff.com/#/?code=5BkMj6bD",
+    startingPrice: 24,
+    currency: "¥",
+    plans: [
+      {
+        id: "inv-entry",
+        name: "入门月付套餐",
+        price: 24,
+        currency: "¥",
+        billingCycle: "monthly",
+        monthlyGb: 144,
+        trafficText: "144GB / 月",
+        multiplier: 1,
+        verified: true
+      }
+    ],
+    protocols: ["尚未核实（支持主流 Clash / Shadowrocket 订阅）"],
+    regions: ["香港", "日本", "新加坡", "美国（具体节点清单以官网为准）"],
+    deviceLimit: "尚未核实",
+    aiSupport: ["ChatGPT", "Claude"],
+    streamingSupport: ["Netflix", "YouTube", "主流流媒体"],
+    advantages: [
+      "IEPL 纯专线架构，晚高峰抗拥堵能力较强",
+      "入门档位即提供 144GB 月度流量（约 ¥0.167/GB）",
+      "支持 ChatGPT 与主流流媒体解锁"
+    ],
+    disadvantages: [
+      "高阶多档位套餐与设备并发数上限尚未核实",
+      "本站尚未完成独立节点测速采样"
+    ],
+    suitableFor: ["跨境电商与涉外办公团队", "ChatGPT 与 Claude 重度用户", "追求晚高峰稳定的影音用户"],
+    categories: ["premium", "stable", "ai", "streaming"],
+    sources: ["https://jiediantuijian.shop 公开收录价格与流量资料"],
+    lastVerified: "2026-12-05",
+    testStatus: "official-data",
+    stabilityNote: "IEPL 纯专线架构，公开资料定位主打晚高峰低丢包。"
   },
   {
     id: "flyv",
