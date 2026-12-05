@@ -71,6 +71,29 @@
     initCompareTool(compareRoot, window.__VPNDOG_AIRPORTS__, getPrefix());
   }
 
+  // 4. Homepage Brand Filter Pills
+  var filterBar = document.getElementById("brand-filter-bar");
+  var brandGrid = document.getElementById("brand-directory-grid");
+  if (filterBar && brandGrid) {
+    var pills = filterBar.querySelectorAll(".filter-pill");
+    var cards = brandGrid.querySelectorAll("[data-cats]");
+    pills.forEach(function (pill) {
+      pill.addEventListener("click", function () {
+        var cat = pill.getAttribute("data-filter");
+        pills.forEach(function (p) { p.classList.remove("active"); });
+        pill.classList.add("active");
+        cards.forEach(function (card) {
+          var cats = (card.getAttribute("data-cats") || "").split(",");
+          if (cat === "all" || cats.indexOf(cat) !== -1) {
+            card.style.display = "";
+          } else {
+            card.style.display = "none";
+          }
+        });
+      });
+    });
+  }
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")
