@@ -1,0 +1,27 @@
+Keyword,Intent,Target URL,Page Type,Priority,Title,H1
+机场推荐;vpn机场;vpn推荐;梯子推荐,Commercial / Informational,https://vpndog.blog/,Home Pillar,P0,机场推荐与 VPN 节点选购指南（2026）：性价比机场与梯子对比评测 - VPNDOG,机场推荐与 VPN 节点实用指南：如何挑选稳定、高性价比的机场服务
+性价比机场;便宜机场推荐;高性价比梯子,Commercial / Comparison,https://vpndog.blog/recommend/budget/,Category Pillar,P0,性价比机场与低预算梯子推荐：每 GB 单价折算与套餐避坑 - VPNDOG,高性价比与低预算机场推荐：按实际可用流量透明对比
+高端专线机场;IEPL机场;IPLC专线推荐,Commercial / Informational,https://vpndog.blog/recommend/premium/,Category Pillar,P1,高端专线机场推荐：IEPL/IPLC 线路特点与适用场景解析 - VPNDOG,高端专线机场推荐：低延迟与晚高峰稳定性解析
+新手机场推荐;小白梯子推荐;免配置vpn,Informational / Commercial,https://vpndog.blog/recommend/beginner/,Category Pillar,P1,新手入门机场推荐：一键导入订阅与客户端配置指南 - VPNDOG,新手入门机场推荐：从零开始选择与使用机场服务
+稳定机场推荐;老牌机场;不易跑路机场,Commercial / Informational,https://vpndog.blog/recommend/stable/,Category Pillar,P1,稳定优先机场推荐：长期运营评估维度与风险排查清单 - VPNDOG,稳定优先机场推荐：如何评估长期可用性与抗风险能力
+AI机场推荐;ChatGPT梯子;Claude节点推荐,Commercial / Informational,https://vpndog.blog/recommend/ai/,Category Pillar,P1,AI 服务专用机场节点推荐：ChatGPT 与 Claude 地区支持指南 - VPNDOG,AI 服务专用机场与节点指南：原生 IP 与地区解锁要点
+流媒体解锁机场;Netflix节点;YouTube 4K梯子,Commercial / Informational,https://vpndog.blog/recommend/streaming/,Category Pillar,P1,流媒体解锁机场推荐：Netflix、YouTube 与 Disney+ 节点支持对比 - VPNDOG,流媒体解锁机场推荐：常见平台地区限制与节点选择
+机场综合排行榜;VPN机场排名,Comparison,https://vpndog.blog/ranking/overall/,Ranking,P0,机场综合排行榜：基于公开核验维度的机场服务对比 - VPNDOG,机场综合排行榜（透明评分规则与公开资料核验）
+性价比机场排行榜;每GB最便宜机场,Comparison,https://vpndog.blog/ranking/value/,Ranking,P0,性价比机场排行榜：按每 GB 真实成本与倍率折算排序 - VPNDOG,性价比机场排行榜：每 GB 单价与流量倍率透明折算
+低预算机场排行榜;10元以下机场,Comparison,https://vpndog.blog/ranking/budget/,Ranking,P1,低预算机场排行榜：入门月付套餐价格与流量上限对比 - VPNDOG,低预算机场排行榜：入门套餐与流量配额核验对比
+稳定性机场排行榜;晚高峰不卡机场,Comparison,https://vpndog.blog/ranking/stable/,Ranking,P1,稳定性机场排行榜：线路架构、多入口冗余与核验状态 - VPNDOG,稳定性机场排行榜：基于线路冗余与公开核验维度的对比
+机场对比;VPN横向对比;梯子对比工具,Comparison / Tool,https://vpndog.blog/compare/,Interactive Tool,P0,机场横向对比工具：价格、每 GB 成本、节点与协议多维对比 - VPNDOG,机场横向对比工具：支持 2–4 家品牌参数并排对照
+机场节点;VPN节点;节点地区与倍率说明,Informational,https://vpndog.blog/blog/what-is-airport-node-and-multiplier/,Blog Guide,P0,什么是机场节点与流量倍率？香港/日本/美国节点选择指南 - VPNDOG,机场节点与流量倍率完全解析：如何挑选合适的地区线路
+VPN与机场的区别;梯子原理,Informational,https://vpndog.blog/blog/vpn-vs-airport-proxy-guide/,Blog Guide,P0,VPN 与机场代理有什么区别？协议原理与适用场景对比 - VPNDOG,VPN 与机场代理的核心区别：安全、速度与客户端生态对比
+如何判断机场是否划算;套餐避坑指南,Informational,https://vpndog.blog/blog/how-to-evaluate-airport-pricing/,Blog Guide,P1,如何判断机场套餐是否划算？看懂月付、年付、不限时与倍率陷阱 - VPNDOG,如何判断机场套餐是否划算：4 个核心核算指标
+机场购买前检查清单;防跑路指南,Informational,https://vpndog.blog/blog/airport-buying-checklist/,Blog Guide,P1,购买机场与 VPN 前必查的 7 项清单：避免踩坑与失效风险 - VPNDOG,购买机场与 VPN 前的 7 项核查清单
+Shadowrocket与Clash客户端对比,Informational,https://vpndog.blog/blog/clash-vs-shadowrocket-vs-singbox/,Blog Guide,P1,Clash Verge、Shadowrocket 与 sing-box 客户端如何选？全平台对比 - VPNDOG,主流代理客户端对比：Clash Verge、Shadowrocket 与 sing-box
+Windows机场教程;Clash Verge使用教程,Tutorial,https://vpndog.blog/guides/windows/,Tutorial,P1,Windows 机场与 VPN 使用教程：Clash Verge Rev 订阅导入步骤 - VPNDOG,Windows 客户端使用教程：订阅导入与规则分流设置
+Android机场教程;安卓梯子设置,Tutorial,https://vpndog.blog/guides/android/,Tutorial,P1,Android 安卓机场与 VPN 使用教程：Clash Meta / v2rayNG 配置指南 - VPNDOG,Android 客户端使用教程：安卓设备导入节点订阅指南
+iOS机场教程;小火箭Shadowrocket教程,Tutorial,https://vpndog.blog/guides/ios/,Tutorial,P1,iOS 苹果机场与 VPN 使用教程：Shadowrocket 订阅与分流设置 - VPNDOG,iOS 客户端使用教程：Shadowrocket 节点导入与常见排查
+macOS机场教程;Mac梯子配置,Tutorial,https://vpndog.blog/guides/macos/,Tutorial,P1,macOS 机场与 VPN 使用教程：Clash Verge / Mihomo 配置步骤 - VPNDOG,macOS 客户端使用教程：桌面端节点配置与系统代理说明
+什么是IEPL与IPLC专线,Glossary,https://vpndog.blog/glossary/iepl-iplc/,Glossary,P2,什么是 IEPL 与 IPLC 专线？中转与直连线路原理解析 - VPNDOG,术语百科：IEPL 与 IPLC 内网专线解析
+什么是Trojan与VLESS协议,Glossary,https://vpndog.blog/glossary/trojan-vless-protocols/,Glossary,P2,Trojan、VLESS 与 Shadowsocks 协议区别与特点解析 - VPNDOG,术语百科：常见代理协议（Shadowsocks / Trojan / VLESS）
+什么是订阅链接与Clash配置,Glossary,https://vpndog.blog/glossary/subscription-link/,Glossary,P2,什么是机场订阅链接？订阅更新与隐私安全注意事项 - VPNDOG,术语百科：订阅链接（Subscription URL）工作原理
+什么是流量倍率,Glossary,https://vpndog.blog/glossary/traffic-multiplier/,Glossary,P2,什么是机场流量倍率？0.5x、1x 与 2x 倍率计费规则说明 - VPNDOG,术语百科：节点流量倍率与实际可用流量折算
+什么是流媒体原生IP解锁,Glossary,https://vpndog.blog/glossary/streaming-native-ip/,Glossary,P2,什么是原生 IP 与 DNS 解锁？流媒体与 AI 访问限制原理 - VPNDOG,术语百科：原生 IP、广播 IP 与流媒体解锁机制

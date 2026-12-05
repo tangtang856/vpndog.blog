@@ -1,0 +1,246 @@
+/* VPNDOG.BLOG - Lightweight Vanilla JS (No External Frameworks) */
+(function () {
+  "use strict";
+
+  // 1. Mobile Navigation Toggle
+  var menuBtn = document.getElementById("btn-menu");
+  var mobileNav = document.getElementById("mobile-nav");
+  if (menuBtn && mobileNav) {
+    menuBtn.addEventListener("click", function () {
+      var expanded = menuBtn.getAttribute("aria-expanded") === "true";
+      menuBtn.setAttribute("aria-expanded", String(!expanded));
+      mobileNav.classList.toggle("open");
+    });
+  }
+
+  // 2. Site Search Toggle & Local Filter (file:// safe)
+  var searchBtn = document.getElementById("btn-search");
+  var searchPanel = document.getElementById("search-panel");
+  var searchInput = document.getElementById("search-input");
+  var searchResults = document.getElementById("search-results");
+
+  if (searchBtn && searchPanel) {
+    searchBtn.addEventListener("click", function () {
+      var isOpen = searchPanel.classList.toggle("open");
+      if (isOpen && searchInput) {
+        searchInput.focus();
+      }
+    });
+  }
+
+  function getPrefix() {
+    return document.documentElement.getAttribute("data-root-prefix") || "";
+  }
+
+  if (searchInput && searchResults) {
+    searchInput.addEventListener("input", function () {
+      var q = searchInput.value.trim().toLowerCase();
+      searchResults.innerHTML = "";
+      if (!q) return;
+
+      var items = window.__VPNDOG_SEARCH__ || [];
+      var prefix = getPrefix();
+      var matches = items.filter(function (item) {
+        return (
+          item.title.toLowerCase().indexOf(q) !== -1 ||
+          item.keywords.toLowerCase().indexOf(q) !== -1 ||
+          item.category.toLowerCase().indexOf(q) !== -1
+        );
+      }).slice(0, 8);
+
+      if (matches.length === 0) {
+        searchResults.innerHTML = '<div class="search-item"><strong>未找到匹配内容</strong><span>请尝试搜索“机场推荐”、“性价比”、“Shadowrocket”或“IEPL”。</span></div>';
+        return;
+      }
+
+      matches.forEach(function (item) {
+        var a = document.createElement("a");
+        a.className = "search-item";
+        a.href = prefix + item.href;
+        a.innerHTML =
+          "<strong>" + escapeHtml(item.title) + "</strong>" +
+          "<span>" + escapeHtml(item.category) + " · " + escapeHtml(item.description) + "</span>";
+        searchResults.appendChild(a);
+      });
+    });
+  }
+
+  // 3. Airport Compare Tool
+  var compareRoot = document.getElementById("compare-app");
+  if (compareRoot && Array.isArray(window.__VPNDOG_AIRPORTS__)) {
+    initCompareTool(compareRoot, window.__VPNDOG_AIRPORTS__, getPrefix());
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatPerGb(airport) {
+    var monthly = (airport.plans || []).filter(function (p) {
+      return p.billingCycle === "monthly" && p.verified && p.monthlyGb > 0 && p.price > 0;
+    });
+    if (monthly.length === 0) return "尚未核实";
+    var best = monthly.reduce(function (min, p) {
+      var unit = p.price / p.monthlyGb;
+      return unit < min ? unit : min;
+    }, Infinity);
+    return isFinite(best) ? "约 ¥" + best.toFixed(2) + "/GB" : "尚未核实";
+  }
+
+  function initCompareTool(root, airports, prefix) {
+    var selectedIds = airports.slice(0, 3).map(function (a) { return a.id; });
+
+    function render() {
+      var selected = selectedIds
+        .map(function (id) { return airports.find(function (a) { return a.id === id; }); })
+        .filter(Boolean);
+
+      var controlsHtml = '<div class="compare-controls">';
+      controlsHtml += '<label for="compare-add"><strong>添加对比机场（2–4 家）：</strong></label>';
+      controlsHtml += '<select id="compare-add" class="compare-select">';
+      controlsHtml += '<option value="">-- 选择要添加的机场 --</option>';
+      airports.forEach(function (a) {
+        if (selectedIds.indexOf(a.id) === -1) {
+          controlsHtml += '<option value="' + escapeHtml(a.id) + '">' + escapeHtml(a.name) + '</option>';
+        }
+      });
+      controlsHtml += "</select>";
+
+      selected.forEach(function (a) {
+        controlsHtml +=
+          '<span class="compare-chip">' +
+          escapeHtml(a.name) +
+          ' <button type="button" data-remove="' + escapeHtml(a.id) + '" aria-label="移除 ' + escapeHtml(a.name) + '">×</button>' +
+          "</span>";
+      });
+      controlsHtml += "</div>";
+
+      if (selected.length < 2) {
+        root.innerHTML =
+          controlsHtml +
+          '<div class="empty-state"><p><strong>请至少选择 2 家机场进行横向对比</strong></p><p>从上方下拉框中添加候选机场，系统将自动读取数据库参数并排展示。</p></div>';
+        bindEvents();
+        return;
+      }
+
+      var rows = [
+        {
+          label: "资料核验状态",
+          get: function (a) {
+            if (a.testStatus === "tested") return "已完成实测";
+            if (a.testStatus === "official-data") return "官方公开资料（未实测）";
+            return "尚未核实";
+          }
+        },
+        {
+          label: "起步价格",
+          get: function (a) {
+            return typeof a.startingPrice === "number"
+              ? (a.currency || "¥") + a.startingPrice + " / 月起"
+              : "尚未核实";
+          }
+        },
+        {
+          label: "套餐流量",
+          get: function (a) {
+            if (!a.plans || a.plans.length === 0) return "尚未核实";
+            return a.plans.map(function (p) { return p.name + "（" + p.trafficText + "）"; }).join("<br>");
+          }
+        },
+        {
+          label: "每 GB 成本（月付折算）",
+          get: function (a) { return formatPerGb(a); }
+        },
+        {
+          label: "节点地区",
+          get: function (a) { return a.regions && a.regions.length ? a.regions.join("、") : "尚未核实"; }
+        },
+        {
+          label: "支持协议",
+          get: function (a) { return a.protocols && a.protocols.length ? a.protocols.join(" / ") : "尚未核实"; }
+        },
+        {
+          label: "设备限制",
+          get: function (a) { return a.deviceLimit || "尚未核实"; }
+        },
+        {
+          label: "AI 服务支持",
+          get: function (a) { return a.aiSupport && a.aiSupport.length ? a.aiSupport.join("、") : "尚未核实"; }
+        },
+        {
+          label: "流媒体支持",
+          get: function (a) { return a.streamingSupport && a.streamingSupport.length ? a.streamingSupport.join("、") : "尚未核实"; }
+        },
+        {
+          label: "主要优点",
+          get: function (a) { return a.advantages && a.advantages.length ? a.advantages.join("；") : "尚未核实"; }
+        },
+        {
+          label: "注意事项 / 缺点",
+          get: function (a) { return a.disadvantages && a.disadvantages.length ? a.disadvantages.join("；") : "尚未核实"; }
+        },
+        {
+          label: "详细档案与评测",
+          get: function (a) {
+            return (
+              '<a href="' + prefix + 'airport/' + escapeHtml(a.slug) + '/index.html">资料页</a> · ' +
+              '<a href="' + prefix + 'review/' + escapeHtml(a.slug) + '/index.html">独立评测</a>'
+            );
+          }
+        }
+      ];
+
+      var tableHtml = '<div class="table-wrap"><table><thead><tr><th>对比维度</th>';
+      selected.forEach(function (a) {
+        tableHtml += "<th>" + escapeHtml(a.name) + "</th>";
+      });
+      tableHtml += "</tr></thead><tbody>";
+
+      rows.forEach(function (row) {
+        tableHtml += "<tr><td><strong>" + escapeHtml(row.label) + "</strong></td>";
+        selected.forEach(function (a) {
+          tableHtml += "<td>" + row.get(a) + "</td>";
+        });
+        tableHtml += "</tr>";
+      });
+
+      tableHtml += "</tbody></table></div>";
+      root.innerHTML = controlsHtml + tableHtml;
+      bindEvents();
+    }
+
+    function bindEvents() {
+      var select = document.getElementById("compare-add");
+      if (select) {
+        select.addEventListener("change", function () {
+          var val = select.value;
+          if (!val) return;
+          if (selectedIds.length >= 4) {
+            alert("最多同时对比 4 家机场，请先移除一个候选品牌。");
+            select.value = "";
+            return;
+          }
+          if (selectedIds.indexOf(val) === -1) {
+            selectedIds.push(val);
+            render();
+          }
+        });
+      }
+
+      var removeBtns = root.querySelectorAll("[data-remove]");
+      removeBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.getAttribute("data-remove");
+          selectedIds = selectedIds.filter(function (x) { return x !== id; });
+          render();
+        });
+      });
+    }
+
+    render();
+  }
+})();
