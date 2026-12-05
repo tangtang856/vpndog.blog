@@ -12,6 +12,7 @@ import {
   buildRankingPage,
   buildRecommendPage,
   buildReviewPage,
+  buildSectionHubPage,
   buildTrustPage
 } from "../src/templates/pages.js";
 
@@ -235,7 +236,18 @@ function main() {
     }
   });
 
-  // 6. Articles (Blog, Guides, Glossary)
+  // 6. Section Hubs (blog/index.html, guides/index.html) & Articles (Blog, Guides, Glossary)
+  for (const hub of ["blog", "guides"] as const) {
+    const hubRel = `${hub}/index.html`;
+    writeOut(hubRel, buildSectionHubPage(hub));
+    built.push({
+      relFile: hubRel,
+      canonicalPath: `/${hub}/`,
+      lastmod: TODAY,
+      indexable: true
+    });
+  }
+
   for (const art of ARTICLES) {
     const rel = `${art.section}/${art.slug}/index.html`;
     writeOut(rel, buildArticlePage(art));

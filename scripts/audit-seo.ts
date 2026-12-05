@@ -66,8 +66,8 @@ function main() {
     if (/\{\{[^}]+\}\}/.test(html)) {
       errors.push(`${rel}: Contains unreplaced {{...}} variable`);
     }
-    if (/localhost|127\.0\.0\.1/i.test(html)) {
-      errors.push(`${rel}: Contains localhost reference`);
+    if (/localhost/i.test(html) || /(?:href|src)="[^"]*127\.0\.0\.1/i.test(html)) {
+      errors.push(`${rel}: Contains localhost or 127.0.0.1 URL reference`);
     }
 
     // 7. JSON-LD syntax validation

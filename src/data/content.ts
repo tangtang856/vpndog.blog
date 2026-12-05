@@ -1,3 +1,5 @@
+import { EXTRA_ARTICLES } from "./extra-content.js";
+
 export interface ArticleEntry {
   slug: string;
   section: "blog" | "guides" | "glossary";
@@ -16,7 +18,7 @@ export interface ArticleEntry {
   faqs?: Array<{ q: string; a: string }>;
 }
 
-export const ARTICLES: ArticleEntry[] = [
+export const BASE_ARTICLES: ArticleEntry[] = [
   // ==================== 5 BLOG GUIDES ====================
   {
     slug: "what-is-airport-node-and-multiplier",
@@ -555,3 +557,5 @@ export const ARTICLES: ArticleEntry[] = [
     ]
   }
 ];
+
+export const ARTICLES: ArticleEntry[] = [...BASE_ARTICLES, ...EXTRA_ARTICLES];

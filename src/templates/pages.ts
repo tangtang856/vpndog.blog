@@ -262,9 +262,10 @@ export function buildHomePage(): string {
     <div class="container">
       <div class="section-header">
         <div>
-          <h2>客户端使用教程中心</h2>
-          <p class="section-desc">覆盖 Windows、Android、iOS 与 macOS 主流代理客户端导入步骤</p>
+          <h2>客户端使用教程中心（30 篇）</h2>
+          <p class="section-desc">覆盖 Windows、Android、iOS、macOS、Linux 与软路由全平台代理配置教程</p>
         </div>
+        <a href="${prefix}guides/index.html">查看全部 30 篇教程 →</a>
       </div>
       <div class="grid grid-4">
         ${guides
@@ -316,9 +317,10 @@ export function buildHomePage(): string {
     <div class="container">
       <div class="section-header">
         <div>
-          <h2>最新选购指南与深度文章</h2>
-          <p class="section-desc">围绕机场节点、性价比核算与客户端生态的实用分析</p>
+          <h2>最新选购指南与深度文章（100 篇）</h2>
+          <p class="section-desc">围绕机场节点、协议技术、AI/流媒体应用与 14 家品牌对比的深度内容</p>
         </div>
+        <a href="${prefix}blog/index.html">查看全部 100 篇文章 →</a>
       </div>
       <div class="grid grid-2">
         ${blogs
@@ -922,6 +924,62 @@ export function buildTrustPage(
       description,
       canonicalPath: `/${slug}/`,
       depth,
+      breadcrumbs: [
+        { label: "首页", href: "index.html" },
+        { label: title }
+      ]
+    },
+    body
+  );
+}
+
+export function buildSectionHubPage(section: "blog" | "guides"): string {
+  const depth = 1;
+  const prefix = rootPrefix(depth);
+  const items = ARTICLES.filter((a) => a.section === section);
+  const isBlog = section === "blog";
+  const title = isBlog ? "博客文章专栏" : "客户端使用教程中心";
+  const seoTitle = isBlog
+    ? `博客文章专栏（${items.length} 篇）：机场节点、协议原理与品牌对比 - VPNDOG`
+    : `客户端使用教程中心（${items.length} 篇）：全平台订阅配置与排障 - VPNDOG`;
+  const desc = isBlog
+    ? `汇总 VPNDOG 全部 ${items.length} 篇中文机场选购指南、地区节点解析、协议安全与品牌对比文章。`
+    : `汇总 VPNDOG 全部 ${items.length} 篇 Windows、macOS、iOS、Android、Linux 与软路由教程。`;
+  const h1 = isBlog ? `博客文章专栏（共 ${items.length} 篇）` : `客户端使用教程中心（共 ${items.length} 篇）`;
+
+  const body = `
+  <section class="section">
+    <div class="container">
+      <h1>${esc(h1)}</h1>
+      <p class="hero-lead">${esc(desc)}</p>
+      <div class="grid grid-3">
+        ${items
+          .map(
+            (item) => `
+          <article class="card">
+            <div class="card-meta">
+              <span class="tag tag-blue">${esc(item.categoryLabel)}</span>
+              <span class="tag">${esc(item.updatedAt)}</span>
+            </div>
+            <h2 class="card-title" style="margin-top:0;"><a href="${prefix}${section}/${esc(item.slug)}/index.html">${esc(item.title)}</a></h2>
+            <p>${esc(item.quickAnswer.slice(0, 82))}…</p>
+            <div class="card-footer">
+              <a href="${prefix}${section}/${esc(item.slug)}/index.html">阅读全文 →</a>
+            </div>
+          </article>`
+          )
+          .join("")}
+      </div>
+    </div>
+  </section>`;
+
+  return renderPage(
+    {
+      title: seoTitle,
+      description: desc,
+      canonicalPath: `/${section}/`,
+      depth,
+      activeNav: section,
       breadcrumbs: [
         { label: "首页", href: "index.html" },
         { label: title }

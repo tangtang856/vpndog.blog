@@ -43,8 +43,8 @@ export function renderPage(meta: PageMeta, bodyHtml: string): string {
     { id: "ranking", label: "机场排行", href: "ranking/overall/index.html" },
     { id: "review", label: "机场评测", href: "review/invisible/index.html" },
     { id: "compare", label: "机场对比", href: "compare/index.html" },
-    { id: "guides", label: "使用教程", href: "guides/windows/index.html" },
-    { id: "blog", label: "博客文章", href: "blog/what-is-airport-node-and-multiplier/index.html" }
+    { id: "guides", label: "使用教程", href: "guides/index.html" },
+    { id: "blog", label: "博客文章", href: "blog/index.html" }
   ];
 
   const navHtml = navItems
