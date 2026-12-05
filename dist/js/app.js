@@ -13,14 +13,40 @@
     });
   }
 
-  // 2. Site Search Toggle & Local Filter (file:// safe)
+  // 2. Site Search & Contact Panel Toggle (file:// safe)
   var searchBtn = document.getElementById("btn-search");
   var searchPanel = document.getElementById("search-panel");
   var searchInput = document.getElementById("search-input");
   var searchResults = document.getElementById("search-results");
+  var contactBtn = document.getElementById("btn-contact");
+  var contactPanel = document.getElementById("contact-panel");
+
+  if (contactBtn && contactPanel) {
+    contactBtn.addEventListener("click", function () {
+      if (searchPanel) searchPanel.classList.remove("open");
+      var isOpen = contactPanel.classList.toggle("open");
+      contactBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+  }
+
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var val = btn.getAttribute("data-copy") || "";
+      if (!val) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(function () {
+          var orig = btn.textContent;
+          btn.textContent = "已复制";
+          setTimeout(function () { btn.textContent = orig; }, 1500);
+        });
+      }
+    });
+  });
 
   if (searchBtn && searchPanel) {
     searchBtn.addEventListener("click", function () {
+      if (contactPanel) contactPanel.classList.remove("open");
+      if (contactBtn) contactBtn.setAttribute("aria-expanded", "false");
       var isOpen = searchPanel.classList.toggle("open");
       if (isOpen && searchInput) {
         searchInput.focus();

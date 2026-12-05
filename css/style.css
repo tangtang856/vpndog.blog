@@ -135,7 +135,7 @@ li { margin-bottom: 0.35rem; }
 
 .header-actions { display: flex; align-items: center; gap: 0.5rem; }
 
-.btn-search, .btn-menu {
+.btn-search, .btn-menu, .btn-contact {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -147,6 +147,18 @@ li { margin-bottom: 0.35rem; }
   font-size: 0.86rem;
   cursor: pointer;
   font-family: inherit;
+  white-space: nowrap;
+}
+.btn-contact {
+  background: var(--accent);
+  border-color: #f9a8d4;
+  color: #ffffff;
+  font-weight: 600;
+}
+.btn-contact:hover {
+  background: var(--accent-hover);
+  border-color: #ffffff;
+  color: #ffffff;
 }
 .btn-search:hover, .btn-menu:hover {
   border-color: #f9a8d4;
@@ -197,6 +209,57 @@ li { margin-bottom: 0.35rem; }
 }
 .search-item strong { display: block; color: var(--text-primary); font-size: 0.94rem; }
 .search-item span { font-size: 0.83rem; color: var(--text-muted); }
+
+.contact-panel {
+  display: none;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--accent);
+  padding: 1.15rem 0;
+  box-shadow: 0 10px 28px rgba(59, 7, 38, 0.14);
+}
+.contact-panel.open { display: block; }
+.contact-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+.contact-panel-head strong { font-size: 1rem; color: var(--text-primary); }
+.contact-panel-head span { font-size: 0.84rem; color: var(--text-muted); }
+.contact-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.85rem;
+}
+.contact-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+}
+.contact-card-info small {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.contact-card-info strong {
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  word-break: break-all;
+}
+.contact-card-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
 
 /* Breadcrumb */
 .breadcrumb {

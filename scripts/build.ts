@@ -287,11 +287,34 @@ function main() {
     {
       slug: "contact",
       title: "联系方式",
-      seoTitle: "联系 VPNDOG：勘误反馈与商务沟通 - VPNDOG",
-      desc: "如发现机场套餐价格变更、链接失效或资料勘误，可通过本页说明的方式联系反馈。",
-      h1: "联系我们与资料勘误",
-      html: `<p>如果你发现本站收录的机场套餐价格、流量倍率或客户端教程存在过时信息，欢迎通过 GitHub Issues 提交反馈：</p>
-      <ul><li>GitHub 仓库：<a href="https://github.com/tangtang856/vpndog.blog" rel="noopener noreferrer">https://github.com/tangtang856/vpndog.blog</a></li></ul>`
+      seoTitle: "联系 VPNDOG：商务合作、资料勘误与读者咨询 - VPNDOG",
+      desc: "通过 Gmail (xintangtang888@gmail.com) 或 Telegram (@xintangtang) 联系 VPNDOG，支持机场套餐勘误、商务合作与教程反馈。",
+      h1: "联络我们（商务合作与资料勘误）",
+      html: `<p>无论是机场品牌套餐价格勘误、新服务收录申请、商务合作沟通，还是客户端使用教程反馈，均可通过以下官方渠道直接联系我们：</p>
+      <div class="contact-cards" style="margin:1.25rem 0;">
+        <div class="contact-card">
+          <div class="contact-card-info">
+            <small>GMAIL 官方邮箱</small>
+            <strong>xintangtang888@gmail.com</strong>
+          </div>
+          <div class="contact-card-actions">
+            <a class="btn btn-primary btn-sm" href="mailto:xintangtang888@gmail.com">发送邮件</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-info">
+            <small>TELEGRAM 即时通讯</small>
+            <strong>@xintangtang</strong>
+          </div>
+          <div class="contact-card-actions">
+            <a class="btn btn-primary btn-sm" href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer">联系 Telegram</a>
+          </div>
+        </div>
+      </div>
+      <ul>
+        <li><strong>资料勘误：</strong>来信请附带对应品牌名称、最新套餐截图或官方发布页说明，我们核实后会及时更新。</li>
+        <li><strong>GitHub 仓库：</strong><a href="https://github.com/tangtang856/vpndog.blog" rel="noopener noreferrer">https://github.com/tangtang856/vpndog.blog</a></li>
+      </ul>`
     },
     {
       slug: "editorial-policy",
