@@ -6,6 +6,7 @@ export interface BreadcrumbItem {
 export interface PageMeta {
   title: string;
   description: string;
+  keywords?: string;
   canonicalPath: string; // e.g. "/" or "/recommend/budget/"
   depth: number; // 0 for root, 1 for /compare/, 2 for /recommend/budget/
   robots?: string;
@@ -103,6 +104,7 @@ export function renderPage(meta: PageMeta, bodyHtml: string): string {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${esc(meta.title)}</title>
   <meta name="description" content="${esc(meta.description)}">
+  ${meta.keywords ? `<meta name="keywords" content="${esc(meta.keywords)}">` : ""}
   <meta name="robots" content="${esc(robots)}">
   <link rel="canonical" href="${esc(canonicalUrl)}">
   <meta property="og:site_name" content="${SITE_NAME}">

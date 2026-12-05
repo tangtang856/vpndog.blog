@@ -567,6 +567,11 @@ export function buildAirportProfilePage(a: Airport): string {
   const depth = 2;
   const prefix = rootPrefix(depth);
   const perGb = getBestMonthlyPerGb(a);
+  const priceLabel = typeof a.startingPrice === "number" ? `${a.currency || "¥"}${a.startingPrice}/月起` : "尚未核实";
+  const trafficLabel = a.plans[0] ? `${a.plans[0].monthlyGb}GB/月` : "尚未核实";
+  const perGbLabel = perGb !== null ? `约¥${perGb.toFixed(2)}/GB` : "尚未核实";
+  const shortName = a.name.split("（")[0].split(" ")[0];
+
   const plansRows = a.plans
     .map(
       (p) => `
@@ -589,10 +594,17 @@ export function buildAirportProfilePage(a: Airport): string {
         <span class="tag tag-warn">${esc(getStatusLabel(a.testStatus))}</span>
         <span class="tag">最后核验：${esc(a.lastVerified || TODAY)}</span>
       </div>
-      <h1>${esc(a.name)}：套餐价格、节点地区与公开资料档案</h1>
+      <h1>${esc(a.name)} 机场怎么样？套餐价格、流量配额、节点与测速信息档案</h1>
       <p class="hero-lead">${esc(a.description)}</p>
 
-      <h2>套餐配置与每 GB 成本</h2>
+      <div class="kv-list" style="margin-bottom:1.5rem;">
+        <div class="kv-item"><span>起步价格</span><strong>${esc(priceLabel)}</strong></div>
+        <div class="kv-item"><span>入门流量</span><strong>${esc(trafficLabel)}</strong></div>
+        <div class="kv-item"><span>每 GB 成本</span><strong>${esc(perGbLabel)}</strong></div>
+        <div class="kv-item"><span>线路架构</span><strong>${esc(a.lineType)}</strong></div>
+      </div>
+
+      <h2>一、套餐价格与每 GB 流量核算</h2>
       <div class="table-wrap">
         <table>
           <thead>
@@ -601,12 +613,12 @@ export function buildAirportProfilePage(a: Airport): string {
           <tbody>${plansRows}</tbody>
         </table>
       </div>
-      <p>月付最优每 GB 折算：<strong>${perGb !== null ? `约 ¥${perGb.toFixed(2)}/GB` : "尚未核实"}</strong>。</p>
+      <p>按公开月付档位折算，最优每 GB 单价为 <strong>${esc(perGbLabel)}</strong>（计费倍率默认按 1.0x 参考，下单请以官网实时页面为准）。</p>
 
-      <h2>基础技术参数</h2>
+      <h2>二、节点地区、协议与设备限制</h2>
       <div class="grid grid-2">
         <div class="card">
-          <h3>节点与协议</h3>
+          <h3>节点与协议支持</h3>
           <ul>
             <li><strong>节点地区：</strong>${esc(a.regions.join("、"))}</li>
             <li><strong>支持协议：</strong>${esc(a.protocols.join(" / "))}</li>
@@ -614,13 +626,19 @@ export function buildAirportProfilePage(a: Airport): string {
           </ul>
         </div>
         <div class="card">
-          <h3>应用与解锁支持（公开资料）</h3>
+          <h3>AI 与流媒体解锁（公开资料）</h3>
           <ul>
             <li><strong>AI 服务：</strong>${esc((a.aiSupport || ["尚未核实"]).join("、"))}</li>
             <li><strong>流媒体：</strong>${esc((a.streamingSupport || ["尚未核实"]).join("、"))}</li>
             <li><strong>适合人群：</strong>${esc(a.suitableFor.join("、"))}</li>
           </ul>
         </div>
+      </div>
+
+      <h2>三、节点测速与晚高峰连通性核验状态</h2>
+      <div class="callout callout-warn">
+        <div class="callout-title">测速与实测透明度声明</div>
+        <p style="margin-bottom:0;"><strong>当前状态：${esc(getStatusLabel(a.testStatus))}。</strong>${esc(a.stabilityNote)} 本站暂未公布针对 ${esc(a.name)} 的可控环境连续晚高峰（20:00–23:00）测速跑分与丢包率采样，绝不虚构带宽数值。建议优先选择月付档位，结合本地电信/联通/移动宽带实际测试 YouTube 4K 起播与网页响应后再决定长期续费。</p>
       </div>
 
       <div style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
@@ -633,8 +651,9 @@ export function buildAirportProfilePage(a: Airport): string {
 
   return renderPage(
     {
-      title: `${a.name} 资料档案：套餐价格、节点地区与协议支持 - VPNDOG`,
-      description: `${a.name} 公开资料整理：${a.lineType}，起步参考价 ${a.currency || "¥"}${a.startingPrice ?? "尚未核实"}，查看完整套餐表与独立评测入口。`,
+      title: `${a.name}机场怎么样？${priceLabel}·${trafficLabel}套餐价格、节点与测速信息 - VPNDOG`,
+      description: `${a.name}（${shortName}）机场全面参数档案：起步价${priceLabel}，包含${trafficLabel}月度流量（${perGbLabel}），采用${a.lineType}。查看完整套餐价格表、节点地区、协议支持及测速核验说明。`,
+      keywords: `${a.name},${shortName}机场,${shortName}怎么样,${shortName}套餐价格,${shortName}流量,${shortName}测速,${a.lineType}`,
       canonicalPath: `/airport/${a.slug}/`,
       depth,
       activeNav: "review",
@@ -652,6 +671,10 @@ export function buildReviewPage(a: Airport): string {
   const depth = 2;
   const prefix = rootPrefix(depth);
   const perGb = getBestMonthlyPerGb(a);
+  const priceLabel = typeof a.startingPrice === "number" ? `${a.currency || "¥"}${a.startingPrice}/月起` : "尚未核实";
+  const trafficLabel = a.plans[0] ? `${a.plans[0].monthlyGb}GB/月` : "尚未核实";
+  const perGbLabel = perGb !== null ? `约¥${perGb.toFixed(2)}/GB` : "尚未核实";
+  const shortName = a.name.split("（")[0].split(" ")[0];
   const others = AIRPORTS.filter((x) => x.id !== a.id).slice(0, 3);
 
   const plansRows = a.plans
@@ -677,22 +700,22 @@ export function buildReviewPage(a: Airport): string {
           <span>线路类型：${esc(a.lineType)}</span>
         </div>
 
-        <h1>${esc(a.name)} 独立评测（2026）：套餐、线路与真实核验状态</h1>
+        <h1>${esc(a.name)}如何？2026 套餐价格、流量、节点架构与测速核验评测</h1>
 
         <div class="callout">
-          <div class="callout-title">一句话结论</div>
-          <p style="margin-bottom:0;">${esc(a.description)} <strong>核验提示：</strong>本文基于官方公开资料与编辑整理，本站尚未执行独立晚高峰测速，所有未核实项目均已明确标注。</p>
+          <div class="callout-title">核心评测结论</div>
+          <p style="margin-bottom:0;">${esc(a.description)} <strong>核验说明：</strong>本文综合公开资费、线路定位与客户端生态进行客观拆解，起步价 <strong>${esc(priceLabel)}</strong>（入门 ${esc(trafficLabel)}，折算 <strong>${esc(perGbLabel)}</strong>）；本站尚未发布独立晚高峰测速采样，所有未核实维度均已明确标注。</p>
         </div>
 
-        <h2>一、机场基本介绍与资料分级</h2>
+        <h2>一、基础定位与资料分级说明</h2>
         <ul>
-          <li><strong>官方公开资料：</strong>品牌定位（${esc(a.lineType)}）、基础套餐档位与协议支持。</li>
-          <li><strong>编辑整理资料：</strong>每 GB 单价折算（月付最优约 ${perGb !== null ? `¥${perGb.toFixed(2)}/GB` : "尚未核实"}）及适用人群匹配。</li>
-          <li><strong>实际测试结果：</strong>尚未完成（本站不把官方宣传速度当作实测结果）。</li>
-          <li><strong>尚未核实资料：</strong>实时晚高峰峰值速率、年度 SLA 在线率及动态备用域名。</li>
+          <li><strong>官方公开资料：</strong>品牌线路定位（${esc(a.lineType)}）、入门套餐价格（${esc(priceLabel)}）与基础流量配额（${esc(trafficLabel)}）。</li>
+          <li><strong>编辑整理资料：</strong>每 GB 单价折算（${esc(perGbLabel)}）及适用场景匹配。</li>
+          <li><strong>节点测速结果：</strong>尚未完成（本站坚持不把第三方宣传截图或官方标称带宽当作独立实测结果）。</li>
+          <li><strong>尚未核实维度：</strong>晚高峰 20:00–23:00 实时峰值速率、丢包率、全年可用率及并发设备数上限。</li>
         </ul>
 
-        <h2>二、套餐价格表</h2>
+        <h2>二、套餐价格与流量配额详情</h2>
         <div class="table-wrap">
           <table>
             <thead><tr><th>套餐</th><th>价格</th><th>流量配额</th><th>倍率</th><th>来源性质</th></tr></thead>
@@ -700,45 +723,44 @@ export function buildReviewPage(a: Airport): string {
           </table>
         </div>
 
-        <h2>三、节点与线路资料</h2>
+        <h2>三、节点线路、测速与晚高峰稳定性解析</h2>
         <p><strong>线路架构：</strong>${esc(a.lineType)}。${esc(a.stabilityNote)}</p>
         <p><strong>覆盖地区：</strong>${esc(a.regions.join("、"))}。</p>
+        <p><strong>测速与选线建议：</strong>由于不同城市电信、联通、移动宽带的国际出口路由存在差异，导入订阅后建议在晚间 20:00–23:00 高峰期对香港、日本、新加坡或美西节点进行实际连通性测试，观察 YouTube 4K 缓冲速度与网页首屏延迟。</p>
 
-        <h2>四、客户端支持与协议</h2>
-        <p><strong>支持协议：</strong>${esc(a.protocols.join(" / "))}。<strong>设备限制：</strong>${esc(a.deviceLimit || "尚未核实")}。主流桌面与移动端（Clash Verge、Shadowrocket、sing-box）使用方法可参考<a href="${prefix}guides/windows/index.html">客户端教程中心</a>。</p>
+        <h2>四、客户端支持与协议兼容</h2>
+        <p><strong>支持协议：</strong>${esc(a.protocols.join(" / "))}。<strong>设备限制：</strong>${esc(a.deviceLimit || "尚未核实")}。主流平台（Clash Verge Rev、Shadowrocket、v2rayNG、sing-box）配置步骤可查阅 <a href="${prefix}guides/index.html">全平台使用教程中心</a>。</p>
 
-        <h2>五、AI 与流媒体支持情况</h2>
+        <h2>五、AI 工具与流媒体解锁支持</h2>
         <ul>
           <li><strong>AI 服务支持：</strong>${esc((a.aiSupport || ["尚未核实"]).join("、"))}</li>
           <li><strong>流媒体支持：</strong>${esc((a.streamingSupport || ["尚未核实"]).join("、"))}</li>
         </ul>
 
-        <h2>六、优点分析</h2>
+        <h2>六、核心优势分析</h2>
         <ul>${a.advantages.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
 
-        <h2>七、缺点与局限性分析</h2>
+        <h2>七、局限性与购前注意事项</h2>
         <ul>${a.disadvantages.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        <p>无论品牌口碑如何，首次下单均建议优先选择<strong>月付</strong>，先在个人宽带与移动网络下验证连通性；同时妥善保管订阅链接，切勿公开分享。</p>
 
         <h2>八、适合人群</h2>
         <ul>${a.suitableFor.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
 
-        <h2>九、购买前注意事项</h2>
-        <p>无论品牌口碑如何，首次下单均建议优先选择<strong>月付</strong>，先在个人宽带与移动网络下验证连通性与晚高峰表现；同时保管好订阅链接，勿泄露给他人。</p>
-
-        <h2>十、常见问题（FAQ）</h2>
+        <h2>九、常见问题（FAQ）</h2>
         <div class="faq-list">
           <details class="faq-item">
-            <summary>${esc(a.name)} 是否已经过本站实测？</summary>
-            <p>尚未完成。当前标注为“${esc(getStatusLabel(a.testStatus))}”，我们不会用官方宣传速率冒充实测结果。</p>
+            <summary>${esc(a.name)} 的测速数据为什么标为“尚未实测”？</summary>
+            <p>本站遵循严格的内容核验政策：未经本站可控环境连续采样的速度与丢包数据一律不予虚构，确保读者看到的每一项参数都真实可溯源。</p>
           </details>
           <details class="faq-item">
-            <summary>这款机场适合直接买年付吗？</summary>
-            <p>不建议首次直接买长周期年付，建议先月付体验后再评估续费周期。</p>
+            <summary>${esc(a.name)} 适合首次直接购买长周期年付吗？</summary>
+            <p>不建议首次直接购买长周期年付。建议先用小额月付体验 2–4 周，确认晚高峰稳定性与解锁情况符合预期后再决定续费周期。</p>
           </details>
         </div>
 
-        <h2>十一、相关机场比较与数据来源</h2>
-        <p>你可以将 ${esc(a.name)} 与 ${others.map((o) => `<a href="${prefix}review/${esc(o.slug)}/index.html">${esc(o.name)}</a>`).join("、")} 一并加入 <a href="${prefix}compare/index.html">机场横向对比工具</a>。</p>
+        <h2>十、同类机场横向比较与数据来源</h2>
+        <p>你可以将 ${esc(a.name)} 与 ${others.map((o) => `<a href="${prefix}review/${esc(o.slug)}/index.html">${esc(o.name)}</a>`).join("、")} 一并加入 <a href="${prefix}compare/index.html">机场横向对比工具</a> 进行多维度对照。</p>
         <p><strong>数据来源：</strong>${esc(a.sources.join("；"))} · <strong>最后核验日期：</strong>${esc(a.lastVerified || TODAY)}</p>
       </article>
 
@@ -764,8 +786,9 @@ export function buildReviewPage(a: Airport): string {
 
   return renderPage(
     {
-      title: `${a.name} 评测（2026）：套餐价格、线路架构与注意事项 - VPNDOG`,
-      description: `${a.name} 独立评测：${a.lineType}，起步价 ${a.currency || "¥"}${a.startingPrice ?? "尚未核实"}，明确区分官方公开资料与未核实项目。`,
+      title: `${a.name}如何？套餐价格(${priceLabel})、${trafficLabel}流量、节点与测速核验评测 - VPNDOG`,
+      description: `${a.name}（${shortName}）机场深度评测：起步价${priceLabel}含${trafficLabel}流量（${perGbLabel}），${a.lineType}。全面解析套餐性价比、节点地区、协议支持、测速核验状态与优缺点。`,
+      keywords: `${shortName}如何,${shortName}怎么样,${a.name}评测,${shortName}套餐价格,${shortName}流量,${shortName}节点测速,${a.lineType}`,
       canonicalPath: `/review/${a.slug}/`,
       depth,
       ogType: "article",
@@ -779,7 +802,7 @@ export function buildReviewPage(a: Airport): string {
         {
           "@context": "https://schema.org",
           "@type": "Article",
-          headline: `${a.name} 独立评测（2026）：套餐、线路与真实核验状态`,
+          headline: `${a.name}如何？2026 套餐价格、流量、节点架构与测速核验评测`,
           datePublished: TODAY,
           dateModified: a.lastVerified || TODAY,
           publisher: { "@type": "Organization", name: SITE_NAME }
